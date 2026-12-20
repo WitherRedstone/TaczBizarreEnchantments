@@ -1,6 +1,6 @@
 package com.chinaex123.tbz.common.menu;
 
-import com.chinaex123.tbz.common.block.blockentity.MarsSmithingTableBlockEntity;
+import com.chinaex123.tbz.common.blockentity.MarsSmithingTableBlockEntity;
 import com.chinaex123.tbz.common.init.TBZItemTags;
 import com.chinaex123.tbz.common.init.TBZMenuTypes;
 import com.tacz.guns.api.item.IGun;

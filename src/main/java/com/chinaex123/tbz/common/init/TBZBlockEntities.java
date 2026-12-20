@@ -1,7 +1,7 @@
 package com.chinaex123.tbz.common.init;
 
 import com.chinaex123.tbz.TBZMod;
-import com.chinaex123.tbz.common.block.blockentity.MarsSmithingTableBlockEntity;
+import com.chinaex123.tbz.common.blockentity.MarsSmithingTableBlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;

@@ -18,7 +18,7 @@ import java.util.Objects;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import static com.chinaex123.tbz.common.block.blockentity.MarsSmithingTableBlockEntity.RANDOM_PERK_TRUE_TAG;
+import static com.chinaex123.tbz.common.blockentity.MarsSmithingTableBlockEntity.RANDOM_PERK_TRUE_TAG;
 
 /**
  * 附魔冲突事件处理器

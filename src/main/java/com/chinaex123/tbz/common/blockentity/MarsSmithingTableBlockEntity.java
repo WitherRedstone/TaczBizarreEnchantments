@@ -1,4 +1,4 @@
-package com.chinaex123.tbz.common.block.blockentity;
+package com.chinaex123.tbz.common.blockentity;
 
 import com.chinaex123.tbz.common.config.TBZServerConfig;
 import com.chinaex123.tbz.common.init.TBZBlockEntities;

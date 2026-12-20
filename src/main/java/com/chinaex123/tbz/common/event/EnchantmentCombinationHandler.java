@@ -1,6 +1,6 @@
 package com.chinaex123.tbz.common.event;
 
-import com.chinaex123.tbz.common.block.blockentity.MarsSmithingTableBlockEntity;
+import com.chinaex123.tbz.common.blockentity.MarsSmithingTableBlockEntity;
 import com.chinaex123.tbz.common.init.TBZEnchantments;
 import com.tacz.guns.api.item.IGun;
 import net.minecraft.ChatFormatting;

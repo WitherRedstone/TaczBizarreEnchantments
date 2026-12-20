@@ -10,7 +10,7 @@ import net.minecraftforge.fml.common.Mod;
 
 import java.util.List;
 
-import static com.chinaex123.tbz.common.block.blockentity.MarsSmithingTableBlockEntity.RANDOM_PERK_TRUE_TAG;
+import static com.chinaex123.tbz.common.blockentity.MarsSmithingTableBlockEntity.RANDOM_PERK_TRUE_TAG;
 
 @Mod.EventBusSubscriber
 public class TBZTooltip {
