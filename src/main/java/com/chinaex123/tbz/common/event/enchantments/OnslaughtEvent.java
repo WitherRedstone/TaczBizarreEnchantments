@@ -71,11 +71,12 @@ public class OnslaughtEvent {
             // 从配置获取射速提升百分比（负值表示加速）
             float boostPercent = TBZServerConfig.ONSLAUGHT_FIRE_RATE_BOOST.get().floatValue();
             // 应用射速修改器：传入选中的玩家、附魔等级、武器、提升百分比和持续时间
-            adjuster.tbz$ApplyFireRateModifier(player, enchantLevel, gun, -boostPercent, TBZServerConfig.ONSLAUGHT_DURATION.get());
+            adjuster.tbz$ApplyFireRateModifier(player, enchantLevel, gun, -boostPercent,
+                    TBZServerConfig.ONSLAUGHT_DURATION.get() / 20.0);
 
             // 获取调整后的额外间隔和结束时间
             long additionalInterval = adjuster.tbz$GetAdditionalInterval();
-            long endTime = System.currentTimeMillis() + TBZServerConfig.ONSLAUGHT_DURATION.get();
+            long endTime = System.currentTimeMillis() + TBZServerConfig.ONSLAUGHT_DURATION.get() * 50L;
 
             // 通过网络同步射速数据到客户端
             PacketHandler.INSTANCE.send(
@@ -89,7 +90,7 @@ public class OnslaughtEvent {
         tag.putBoolean(ONSLAUGHT_ACTIVE, true);
         tag.putLong(ONSLAUGHT_START_TIME, System.currentTimeMillis());
         tag.putInt(ONSLAUGHT_LEVEL, enchantLevel);
-        tag.putLong(ONSLAUGHT_DURATION, TBZServerConfig.ONSLAUGHT_DURATION.get());
+        tag.putLong(ONSLAUGHT_DURATION, TBZServerConfig.ONSLAUGHT_DURATION.get() * 50L);
         tag.putFloat(ONSLAUGHT_BOOST_PERCENT, TBZServerConfig.ONSLAUGHT_FIRE_RATE_BOOST.get().floatValue() * enchantLevel);
 
         // 增加击杀计数
@@ -188,7 +189,7 @@ public class OnslaughtEvent {
         long duration = tag.getLong(ONSLAUGHT_DURATION);
 
         if (duration <= 0) {
-            duration = TBZServerConfig.ONSLAUGHT_DURATION.get();
+            duration = TBZServerConfig.ONSLAUGHT_DURATION.get() * 50L;
         }
 
         // 检查是否在有效时间内

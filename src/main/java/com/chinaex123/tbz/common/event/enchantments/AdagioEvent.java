@@ -97,15 +97,17 @@ public class AdagioEvent {
         // 应用射速减缓效果
         IShootIntervalAdjuster adjuster = getShootAdjuster(player);
         if (adjuster != null) {
-            adjuster.tbz$RestoreFireRate(); // 重置之前的柔缓状态
+            adjuster.tbz$RestoreFireRate();
 
             // 使用通用方法应用射速修改
             float slowPercent = TBZServerConfig.ADAGIO_FIRE_RATE_SLOWDOWN.get().floatValue();
-            adjuster.tbz$ApplyFireRateModifier(player, enchantLevel, gun, slowPercent, TBZServerConfig.ADAGIO_DURATION.get());
+            // 配置持续时间单位为 tick，接口按秒接收
+            adjuster.tbz$ApplyFireRateModifier(player, enchantLevel, gun, slowPercent,
+                    TBZServerConfig.ADAGIO_DURATION.get() / 20.0);
 
             // 通过网络同步射速调整数据
             long additionalInterval = adjuster.tbz$GetAdditionalInterval();
-            long endTime = System.currentTimeMillis() + TBZServerConfig.ADAGIO_DURATION.get();
+            long endTime = System.currentTimeMillis() + TBZServerConfig.ADAGIO_DURATION.get() * 50L;
 
             PacketHandler.INSTANCE.send(
                     PacketDistributor.TRACKING_ENTITY_AND_SELF.with(() -> player),
@@ -118,7 +120,7 @@ public class AdagioEvent {
         tag.putBoolean(ADAGIO_ACTIVE, true);
         tag.putLong(ADAGIO_START_TIME, System.currentTimeMillis());
         tag.putInt(ADAGIO_LEVEL, enchantLevel);
-        tag.putInt(ADAGIO_DURATION, TBZServerConfig.ADAGIO_DURATION.get());
+        tag.putLong(ADAGIO_DURATION, TBZServerConfig.ADAGIO_DURATION.get() * 50L);
         tag.putFloat(ADAGIO_SLOW_PERCENT, TBZServerConfig.ADAGIO_FIRE_RATE_SLOWDOWN.get().floatValue() * enchantLevel);
 
         // 增加击杀计数
@@ -218,7 +220,7 @@ public class AdagioEvent {
         long duration = tag.getLong(ADAGIO_DURATION);
 
         if (duration <= 0) {
-            duration = (long)(TBZServerConfig.ADAGIO_DURATION.get() * 1000L);
+            duration = TBZServerConfig.ADAGIO_DURATION.get() * 50L;
         }
 
         // 检查是否在有效时间内
