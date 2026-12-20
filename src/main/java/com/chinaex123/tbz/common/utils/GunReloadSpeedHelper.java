@@ -3,6 +3,7 @@ package com.chinaex123.tbz.common.utils;
 import com.chinaex123.tbz.common.network.GunReloadSpeedPacket;
 import com.chinaex123.tbz.common.network.PacketHandler;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.network.PacketDistributor;
@@ -92,12 +93,14 @@ public class GunReloadSpeedHelper {
             return;
         }
 
-        // 有效加速标记，设置换弹上下文并发送网络包同步到客户端
+        // 有效加速标记，设置换弹上下文并只同步给换弹的玩家本人
         ReloadContextHolder.setPlayer(player);
-        PacketHandler.INSTANCE.send(
-                PacketDistributor.ALL.noArg(),
-                new GunReloadSpeedPacket(true, gun.copy(), speedTag)
-        );
+        if (player instanceof ServerPlayer serverPlayer) {
+            PacketHandler.INSTANCE.send(
+                    PacketDistributor.PLAYER.with(() -> serverPlayer),
+                    new GunReloadSpeedPacket(true, gun.copy(), speedTag)
+            );
+        }
 
     }
 
@@ -159,12 +162,14 @@ public class GunReloadSpeedHelper {
         tag.putBoolean(speedTag, true);
         tag.putLong(timeTag, player.level().getGameTime());
 
-        // 设置换弹上下文并发送网络包
+        // 设置换弹上下文并只同步给该玩家本人
         ReloadContextHolder.setPlayer(player);
-        PacketHandler.INSTANCE.send(
-                PacketDistributor.ALL.noArg(),
-                new GunReloadSpeedPacket(true, gun.copy(), speedTag)
-        );
+        if (player instanceof ServerPlayer serverPlayer) {
+            PacketHandler.INSTANCE.send(
+                    PacketDistributor.PLAYER.with(() -> serverPlayer),
+                    new GunReloadSpeedPacket(true, gun.copy(), speedTag)
+            );
+        }
     }
 
     /**

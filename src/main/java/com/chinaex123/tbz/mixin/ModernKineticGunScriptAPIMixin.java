@@ -1,19 +1,23 @@
 package com.chinaex123.tbz.mixin;
 
 import com.chinaex123.tbz.common.config.TBZServerConfig;
+import com.chinaex123.tbz.common.event.enchantments.OutlawEvent;
 import com.chinaex123.tbz.common.init.TBZEnchantments;
-import com.chinaex123.tbz.common.utils.ReloadContextHolder;
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
-import com.tacz.guns.resource.pojo.data.gun.InaccuracyType;
 import com.tacz.guns.item.ModernKineticGunScriptAPI;
+import com.tacz.guns.resource.pojo.data.gun.InaccuracyType;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /**
  * 现代动能枪械脚本API混入类
@@ -26,6 +30,9 @@ public class ModernKineticGunScriptAPIMixin {
 
     @Shadow
     private ItemStack itemStack;
+
+    @Shadow
+    private LivingEntity shooter;
 
     /**
      * 应用附魔精度加成
@@ -42,8 +49,7 @@ public class ModernKineticGunScriptAPIMixin {
             at = @At("MIXINEXTRAS:EXPRESSION")
     )
     private float applyEnchantmentAccuracyBonus(float original, @Local(name = "inaccuracyType") InaccuracyType inaccuracyType) {
-        Player player = ReloadContextHolder.getPlayer();
-        if (player == null || itemStack == null || itemStack.isEmpty()) {
+        if (!(shooter instanceof Player player) || itemStack == null || itemStack.isEmpty()) {
             return original;
         }
 
@@ -90,5 +96,31 @@ public class ModernKineticGunScriptAPIMixin {
         // 计算新散布值：新精度 = 原始精度 × (1 - 精度提升百分比)
         // 例如：原始散布 0.1，提升 30% => 新散布 = 0.1 × 0.7 = 0.07
         return original * (1.0f - totalAccuracyBonus);
+    }
+
+    /**
+     * 换弹加速：缩放换弹已用时间
+     */
+    @Inject(method = "getReloadTime", at = @At("RETURN"), cancellable = true, remap = false)
+    private void tbz$accelerateReloadTime(CallbackInfoReturnable<Long> cir) {
+        long elapsed = cir.getReturnValue();
+        if (elapsed <= 0 || itemStack == null || itemStack.isEmpty()) {
+            return;
+        }
+
+        CompoundTag tag = itemStack.getOrCreateTag();
+        if (!tag.getBoolean(OutlawEvent.RELOAD_SPEED_TAG)) {
+            return;
+        }
+        if (itemStack.getEnchantmentLevel(TBZEnchantments.OUTLAW.get()) <= 0) {
+            return;
+        }
+
+        float speedBonus = TBZServerConfig.OUTLAW_RELOAD_SPEED_MULTIPLIER.get().floatValue();
+        float factor = 1.0f - Math.min(Math.max(speedBonus, 0.0f), 0.95f);
+        if (factor <= 0.05f) {
+            factor = 0.05f;
+        }
+        cir.setReturnValue((long) (elapsed / factor));
     }
 }

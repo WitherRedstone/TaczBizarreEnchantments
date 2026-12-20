@@ -67,13 +67,11 @@ public class GunReloadSpeedPacket {
     public static void handle(GunReloadSpeedPacket packet, Supplier<NetworkEvent.Context> contextSupplier) {
         NetworkEvent.Context context = contextSupplier.get();
         context.enqueueWork(() -> {
-            // 客户端处理：设置加速标记
+            // 客户端处理：设置或清除加速标记
             if (context.getDirection().getReceptionSide().isClient()) {
-                if (packet.hasEffect) {
-                    DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> {
-                        GunReloadSpeedClientHandler.handleSync(packet.speedTag);
-                    });
-                }
+                DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> {
+                    GunReloadSpeedClientHandler.handleSync(packet.hasEffect, packet.speedTag);
+                });
             }
             // 服务端处理：清除加速标记
             else {
