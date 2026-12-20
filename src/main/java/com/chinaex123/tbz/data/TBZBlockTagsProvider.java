@@ -1,7 +1,7 @@
 package com.chinaex123.tbz.data;
 
 import com.chinaex123.tbz.TBZMod;
-import com.chinaex123.tbz.init.TBZBlocks;
+import com.chinaex123.tbz.common.init.TBZBlocks;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.tags.BlockTags;

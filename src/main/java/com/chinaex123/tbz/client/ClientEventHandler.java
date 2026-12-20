@@ -2,7 +2,7 @@ package com.chinaex123.tbz.client;
 
 import com.chinaex123.tbz.TBZMod;
 import com.chinaex123.tbz.client.screen.MarsSmithingTableScreen;
-import com.chinaex123.tbz.init.TBZMenuTypes;
+import com.chinaex123.tbz.common.init.TBZMenuTypes;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;

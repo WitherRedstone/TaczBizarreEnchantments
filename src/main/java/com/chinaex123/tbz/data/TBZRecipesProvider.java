@@ -1,7 +1,7 @@
 package com.chinaex123.tbz.data;
 
-import com.chinaex123.tbz.init.TBZBlocks;
-import com.chinaex123.tbz.init.TBZItems;
+import com.chinaex123.tbz.common.init.TBZBlocks;
+import com.chinaex123.tbz.common.init.TBZItems;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.*;
 import net.minecraft.world.item.Items;

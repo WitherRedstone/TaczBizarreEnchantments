@@ -1,9 +1,9 @@
 package com.chinaex123.tbz.client.screen;
 
 import com.chinaex123.tbz.TBZMod;
-import com.chinaex123.tbz.menu.MarsSmithingTableMenu;
-import com.chinaex123.tbz.network.MarsSmithingTablePacket;
-import com.chinaex123.tbz.network.PacketHandler;
+import com.chinaex123.tbz.common.menu.MarsSmithingTableMenu;
+import com.chinaex123.tbz.common.network.MarsSmithingTablePacket;
+import com.chinaex123.tbz.common.network.PacketHandler;
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
@@ -161,7 +161,8 @@ public class MarsSmithingTableScreen extends AbstractContainerScreen<MarsSmithin
      */
     @Override
     protected void renderLabels(GuiGraphics guiGraphics, int mouseX, int mouseY) {
-        guiGraphics.drawString(this.font, this.title, 8, 6, 4210752, false);
+        guiGraphics.drawString(this.font, this.title,
+                (imageWidth - this.font.width(this.title)) / 2, 6, 4210752, false);
         guiGraphics.drawString(this.font, this.playerInventoryTitle, 8, 72, 4210752, false);
     }
 }

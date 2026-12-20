@@ -1,7 +1,7 @@
 package com.chinaex123.tbz.client.hud;
 
 import com.chinaex123.tbz.TBZMod;
-import com.chinaex123.tbz.config.TBZClientConfig;
+import com.chinaex123.tbz.common.config.TBZClientConfig;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;

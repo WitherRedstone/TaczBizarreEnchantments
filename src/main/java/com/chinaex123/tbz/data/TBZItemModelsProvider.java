@@ -1,7 +1,7 @@
 package com.chinaex123.tbz.data;
 
 import com.chinaex123.tbz.TBZMod;
-import com.chinaex123.tbz.init.TBZItems;
+import com.chinaex123.tbz.common.init.TBZItems;
 import net.minecraft.data.PackOutput;
 import net.minecraftforge.client.model.generators.ItemModelProvider;
 import net.minecraftforge.common.data.ExistingFileHelper;

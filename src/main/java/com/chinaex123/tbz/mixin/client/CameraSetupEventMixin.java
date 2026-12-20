@@ -1,6 +1,6 @@
 package com.chinaex123.tbz.mixin.client;
 
-import com.chinaex123.tbz.recoil.RecoilModifierRegistry;
+import com.chinaex123.tbz.common.recoil.RecoilModifierRegistry;
 import com.tacz.guns.client.event.CameraSetupEvent;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;

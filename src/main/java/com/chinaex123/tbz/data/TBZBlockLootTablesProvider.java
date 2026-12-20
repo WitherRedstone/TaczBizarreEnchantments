@@ -1,6 +1,6 @@
 package com.chinaex123.tbz.data;
 
-import com.chinaex123.tbz.init.TBZBlocks;
+import com.chinaex123.tbz.common.init.TBZBlocks;
 import net.minecraft.data.loot.BlockLootSubProvider;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.level.block.Block;

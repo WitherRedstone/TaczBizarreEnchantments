@@ -1,29 +1,26 @@
 package com.chinaex123.tbz;
 
-import com.chinaex123.tbz.config.TBZClientConfig;
-import com.chinaex123.tbz.config.TBZServerConfig;
-import com.chinaex123.tbz.init.TBZBlockEntities;
-import com.chinaex123.tbz.init.TBZBlocks;
-import com.chinaex123.tbz.init.TBZCreativeTabs;
-import com.chinaex123.tbz.init.TBZEnchantments;
-import com.chinaex123.tbz.init.TBZItems;
-import com.chinaex123.tbz.init.TBZMenuTypes;
-import com.chinaex123.tbz.network.PacketHandler;
-import com.chinaex123.tbz.network.hud.HUDPacketHandler;
-import com.chinaex123.tbz.recoil.modifier.EyeOfStormEyeRecoilModifier;
-import com.chinaex123.tbz.recoil.modifier.FirmlyPlantedRecoilModifier;
-import com.chinaex123.tbz.recoil.modifier.RangefinderRecoilModifier;
-import com.chinaex123.tbz.init.TBZVillagerProfessions;
+import com.chinaex123.tbz.common.config.TBZClientConfig;
+import com.chinaex123.tbz.common.config.TBZServerConfig;
+import com.chinaex123.tbz.common.init.TBZBlockEntities;
+import com.chinaex123.tbz.common.init.TBZBlocks;
+import com.chinaex123.tbz.common.init.TBZCreativeTabs;
+import com.chinaex123.tbz.common.init.TBZEnchantments;
+import com.chinaex123.tbz.common.init.TBZItems;
+import com.chinaex123.tbz.common.init.TBZMenuTypes;
+import com.chinaex123.tbz.common.network.PacketHandler;
+import com.chinaex123.tbz.common.network.hud.HUDPacketHandler;
+import com.chinaex123.tbz.common.recoil.modifier.EyeOfStormEyeRecoilModifier;
+import com.chinaex123.tbz.common.recoil.modifier.FirmlyPlantedRecoilModifier;
+import com.chinaex123.tbz.common.recoil.modifier.RangefinderRecoilModifier;
+import com.chinaex123.tbz.common.init.TBZVillagerProfessions;
 import com.mojang.logging.LogUtils;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.entity.ai.village.poi.PoiType;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.config.ModConfig;
-import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
-import net.minecraftforge.registries.ForgeRegistries;
 import org.slf4j.Logger;
 
 @Mod(TBZMod.MOD_ID)

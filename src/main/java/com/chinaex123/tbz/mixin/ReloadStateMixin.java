@@ -1,15 +1,14 @@
 package com.chinaex123.tbz.mixin;
 
-import com.chinaex123.tbz.config.TBZServerConfig;
-import com.chinaex123.tbz.event.enchantments.OutlawEvent;
-import com.chinaex123.tbz.init.TBZEnchantments;
-import com.chinaex123.tbz.utils.AmmoUtils;
-import com.chinaex123.tbz.utils.GunEnchantmentHelper;
-import com.chinaex123.tbz.utils.ReloadContextHolder;
+import com.chinaex123.tbz.common.config.TBZServerConfig;
+import com.chinaex123.tbz.common.event.enchantments.OutlawEvent;
+import com.chinaex123.tbz.common.init.TBZEnchantments;
+import com.chinaex123.tbz.common.utils.AmmoUtils;
+import com.chinaex123.tbz.common.utils.GunEnchantmentHelper;
+import com.chinaex123.tbz.common.utils.ReloadContextHolder;
 import com.tacz.guns.api.entity.ReloadState;
 import com.tacz.guns.api.item.IGun;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import org.spongepowered.asm.mixin.Mixin;

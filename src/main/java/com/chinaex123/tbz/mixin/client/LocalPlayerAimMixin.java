@@ -1,7 +1,7 @@
 package com.chinaex123.tbz.mixin.client;
 
-import com.chinaex123.tbz.config.TBZServerConfig;
-import com.chinaex123.tbz.init.TBZEnchantments;
+import com.chinaex123.tbz.common.config.TBZServerConfig;
+import com.chinaex123.tbz.common.init.TBZEnchantments;
 import com.tacz.guns.client.gameplay.LocalPlayerAim;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.world.item.ItemStack;

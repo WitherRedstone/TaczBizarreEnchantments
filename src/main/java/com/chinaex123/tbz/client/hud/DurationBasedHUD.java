@@ -1,8 +1,8 @@
 package com.chinaex123.tbz.client.hud;
 
 import com.chinaex123.tbz.TBZMod;
-import com.chinaex123.tbz.config.TBZClientConfig;
-import com.chinaex123.tbz.config.TBZServerConfig;
+import com.chinaex123.tbz.common.config.TBZClientConfig;
+import com.chinaex123.tbz.common.config.TBZServerConfig;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;

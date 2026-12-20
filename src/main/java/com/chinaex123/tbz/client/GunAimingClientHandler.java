@@ -1,6 +1,6 @@
 package com.chinaex123.tbz.client;
 
-import com.chinaex123.tbz.capability.ModCapabilities;
+import com.chinaex123.tbz.common.capability.ModCapabilities;
 import net.minecraft.client.Minecraft;
 
 import java.util.UUID;

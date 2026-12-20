@@ -1,7 +1,7 @@
 package com.chinaex123.tbz.mixin.client;
 
-import com.chinaex123.tbz.config.TBZServerConfig;
-import com.chinaex123.tbz.init.TBZEnchantments;
+import com.chinaex123.tbz.common.config.TBZServerConfig;
+import com.chinaex123.tbz.common.init.TBZEnchantments;
 import com.tacz.guns.api.client.animation.AnimationSoundChannelContent;
 import com.tacz.guns.api.client.animation.ObjectAnimationSoundChannel;
 import net.minecraft.client.Minecraft;

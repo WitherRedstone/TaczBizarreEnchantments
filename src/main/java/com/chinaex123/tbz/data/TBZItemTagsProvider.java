@@ -1,12 +1,11 @@
 package com.chinaex123.tbz.data;
 
 import com.chinaex123.tbz.TBZMod;
-import com.chinaex123.tbz.init.TBZItemTags;
-import com.chinaex123.tbz.init.TBZItems;
+import com.chinaex123.tbz.common.init.TBZItemTags;
+import com.chinaex123.tbz.common.init.TBZItems;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.ItemTagsProvider;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraftforge.common.data.ExistingFileHelper;
 

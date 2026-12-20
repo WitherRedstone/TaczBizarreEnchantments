@@ -1,8 +1,8 @@
 package com.chinaex123.tbz.mixin;
 
-import com.chinaex123.tbz.config.TBZServerConfig;
-import com.chinaex123.tbz.init.TBZEnchantments;
-import com.chinaex123.tbz.utils.ReloadContextHolder;
+import com.chinaex123.tbz.common.config.TBZServerConfig;
+import com.chinaex123.tbz.common.init.TBZEnchantments;
+import com.chinaex123.tbz.common.utils.ReloadContextHolder;
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;

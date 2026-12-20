@@ -1,7 +1,7 @@
 package com.chinaex123.tbz.mixin.client;
 
-import com.chinaex123.tbz.network.GunAimingPacket;
-import com.chinaex123.tbz.network.PacketHandler;
+import com.chinaex123.tbz.common.network.GunAimingPacket;
+import com.chinaex123.tbz.common.network.PacketHandler;
 import com.tacz.guns.client.input.AimKey;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
