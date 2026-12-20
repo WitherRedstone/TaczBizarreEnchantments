@@ -81,6 +81,7 @@ public class TriggerBasedHUD {
         long currentTime = minecraft.player.level().getGameTime();
         if (currentTime - triggerTime >= DISPLAY_DURATION_TICKS) {
             clearTriggered(playerUuid);
+            HUDLayoutManager.unregisterElement("triggered_" + enchantmentType);
             return;
         }
 
@@ -163,6 +164,9 @@ public class TriggerBasedHUD {
         // 准备显示文本
         String text = Component.translatable(translationKey).getString();
 
+        long currentTime = minecraft.player.level().getGameTime();
+        long remainingTicks = Math.max(0L, DISPLAY_DURATION_TICKS - (currentTime - triggerTime));
+
         // 使用工厂类创建HUD元素
         return HUDElementFactory.createHUDElement(
             text,
@@ -172,9 +176,11 @@ public class TriggerBasedHUD {
             scale,
             layoutSide,
             () -> {
-                long currentTime = minecraft.player.level().getGameTime();
-                return currentTime - triggerTime < DISPLAY_DURATION_TICKS;
-            }
+                long now = minecraft.player.level().getGameTime();
+                return now - triggerTime < DISPLAY_DURATION_TICKS;
+            },
+            2,
+            remainingTicks
         );
     }
 }

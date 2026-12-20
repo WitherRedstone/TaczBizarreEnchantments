@@ -93,6 +93,7 @@ public class DurationBasedHUD {
         // 检查是否应该清除状态
         if (shouldClearStatus(enchantmentType, value, timestamp, gunItem)) {
             clearEnchantmentStatus(playerUuid);
+            HUDLayoutManager.unregisterElement("enchantment_" + enchantmentType);
             return;
         }
 
@@ -118,6 +119,8 @@ public class DurationBasedHUD {
         double scale;
         String translationKey;
         Object[] translationArgs;
+        int priority = 1;
+        long remainingTicks = Long.MAX_VALUE;
 
         switch (enchantmentType) {
             // 目标锁定
@@ -128,6 +131,7 @@ public class DurationBasedHUD {
                 scale = TBZClientConfig.HUD_COMMON_SCALE.get();
                 translationKey = "gui.tbz.target_lock";
                 translationArgs = new Object[]{value};
+                priority = 2;
             }
             // 斗剑士
             case "swashbuckler" -> {
@@ -137,6 +141,7 @@ public class DurationBasedHUD {
                 scale = TBZClientConfig.HUD_COMMON_SCALE.get();
                 translationKey = "gui.tbz.swashbuckler";
                 translationArgs = new Object[]{value};
+                priority = 2;
             }
             // 我为人人
             case "one_for_all" -> {
@@ -147,6 +152,8 @@ public class DurationBasedHUD {
                 translationKey = "gui.tbz.one_for_all";
                 int remainingSeconds = calculateRemainingSeconds(timestamp, TBZServerConfig.ONE_FOR_ALL_DURATION_SECONDS.get());
                 translationArgs = new Object[]{value, remainingSeconds};
+                priority = 3;
+                remainingTicks = remainingSeconds * 20L;
             }
             // 武器大师
             case "master_of_arms" -> {
@@ -158,6 +165,8 @@ public class DurationBasedHUD {
                 int duration = value == 2 ? TBZServerConfig.MASTER_OF_ARMS_STACK_2_DURATION_SECONDS.get() : TBZServerConfig.MASTER_OF_ARMS_STACK_1_DURATION_SECONDS.get();
                 int remainingSeconds = calculateRemainingSeconds(timestamp, duration);
                 translationArgs = new Object[]{value, remainingSeconds};
+                priority = 3;
+                remainingTicks = remainingSeconds * 20L;
             }
             // 爆炸光能
             case "explosive_light" -> {
@@ -169,6 +178,7 @@ public class DurationBasedHUD {
                 int stacks = (value >> 16) & 0xFFFF;
                 int accumulatedXp = value & 0xFFFF;
                 translationArgs = new Object[]{stacks, accumulatedXp};
+                priority = 2;
             }
             default -> {
                 return null; // 未知类型，不显示
@@ -186,7 +196,9 @@ public class DurationBasedHUD {
             padding,
             scale,
             HUDLayoutManager.LayoutSide.LEFT,
-            () -> !shouldClearStatus(enchantmentType, value, timestamp, gunItem)
+            () -> !shouldClearStatus(enchantmentType, value, timestamp, gunItem),
+            priority,
+            remainingTicks
         );
     }
 

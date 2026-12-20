@@ -12,6 +12,7 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -20,14 +21,8 @@ import java.util.concurrent.ConcurrentHashMap;
 /**
  * HUD布局管理器
  * <p>
- * 功能：管理多个HUD元素的垂直堆叠布局，避免重叠
- * <p>
- * 特性：
- * <ul>
- *   <li>自动计算HUD元素位置，避免重叠</li>
- *   <li>支持配置起始位置、间距、最大高度等</li>
- *   <li>动态管理HUD元素的显示和隐藏</li>
- * </ul>
+ * 统一管理附魔状态HUD：固定显示在屏幕左下偏上区域，最多同时显示配置数量（默认4条），
+ * 按“剩余时间短的限时状态优先、触发型/叠层型其次”的规则智能排序，超出上限的自动隐藏。
  */
 @OnlyIn(Dist.CLIENT)
 @Mod.EventBusSubscriber(value = Dist.CLIENT, modid = TBZMod.MOD_ID)
@@ -59,31 +54,45 @@ public class HUDLayoutManager {
         /** 是否应该显示 **/
         boolean shouldDisplay();
 
-        /** 获取布局侧边（左侧或右侧）**/
+        /** 获取布局侧边（保留接口兼容，新布局统一显示在左下） **/
         default LayoutSide getLayoutSide() {
             return LayoutSide.LEFT;
+        }
+
+        /** 智能显示优先级（数值越大越优先保留） **/
+        default int getPriority() {
+            return 0;
+        }
+
+        /** 剩余持续时间（tick），用于同优先级排序；无倒计时返回 Long.MAX_VALUE **/
+        default long getRemainingTicks() {
+            return Long.MAX_VALUE;
         }
 
         /** 绘制内容 **/
         void drawContent(GuiGraphics guiGraphics, Font font, int x, int y);
     }
 
-    /** 布局侧边枚举 **/
+    /** 布局侧边枚举（保留用于兼容旧调用） **/
     public enum LayoutSide {
         LEFT, RIGHT
     }
 
-    /** HUD元素数据记录类 **/
+    /** HUD元素数据记录类（timestamp 记录最近一次注册时间，用于超时清理） **/
     private record HUDElementData(HUDElement element, String id, UUID playerUuid, long timestamp) { }
 
-    /** 注册的HUD元素列表 **/
-    private static final List<HUDElementData> REGISTERED_ELEMENTS = new ArrayList<>();
+    /** 单个元素的布局结果 **/
+    private record RowLayout(HUDElementData data, double scale, int textWidth, int padH, int padV,
+                             int accentWidth, int width, int height) { }
 
-    /** 元素缓存（左侧）**/
-    private static final Map<String, HUDElementData> LEFT_ELEMENT_CACHE = new ConcurrentHashMap<>();
+    /** 统一的状态元素缓存 **/
+    private static final Map<String, HUDElementData> ELEMENT_CACHE = new ConcurrentHashMap<>();
 
-    /** 元素缓存（右侧）**/
-    private static final Map<String, HUDElementData> RIGHT_ELEMENT_CACHE = new ConcurrentHashMap<>();
+    /** 智能排序：优先级高在前；同优先级剩余时间短的在前；最后按ID稳定排序 **/
+    private static final Comparator<HUDElementData> SMART_ORDER = Comparator
+            .comparingInt((HUDElementData d) -> d.element.getPriority()).reversed()
+            .thenComparingLong(d -> d.element.getRemainingTicks())
+            .thenComparing(HUDElementData::id);
 
     /**
      * 注册HUD元素
@@ -91,21 +100,14 @@ public class HUDLayoutManager {
      * @param id 元素ID
      * @param element HUD元素
      * @param playerUuid 玩家UUID
-     * @param timestamp 时间戳
+     * @param timestamp 时间戳（保留参数兼容，清理计时以最近一次注册时间为准）
      */
     public static void registerElement(String id, HUDElement element, UUID playerUuid, long timestamp) {
         Minecraft minecraft = Minecraft.getInstance();
         if (minecraft.player == null || !minecraft.player.getUUID().equals(playerUuid)) return;
 
         long now = minecraft.player.level().getGameTime();
-        HUDElementData data = new HUDElementData(element, id, playerUuid, now);
-
-        // 根据元素的布局侧边选择缓存
-        if (element.getLayoutSide() == LayoutSide.RIGHT) {
-            RIGHT_ELEMENT_CACHE.put(id, data);
-        } else {
-            LEFT_ELEMENT_CACHE.put(id, data);
-        }
+        ELEMENT_CACHE.put(id, new HUDElementData(element, id, playerUuid, now));
     }
 
     /**
@@ -114,16 +116,14 @@ public class HUDLayoutManager {
      * @param id 元素ID
      */
     public static void unregisterElement(String id) {
-        LEFT_ELEMENT_CACHE.remove(id);
-        RIGHT_ELEMENT_CACHE.remove(id);
+        ELEMENT_CACHE.remove(id);
     }
 
     /**
      * 清除所有HUD元素
      */
     public static void clearAllElements() {
-        LEFT_ELEMENT_CACHE.clear();
-        RIGHT_ELEMENT_CACHE.clear();
+        ELEMENT_CACHE.clear();
     }
 
     /**
@@ -136,155 +136,101 @@ public class HUDLayoutManager {
         Minecraft minecraft = Minecraft.getInstance();
         if (minecraft.player == null) return;
 
-        // 清理过期的元素
         cleanupExpiredElements(minecraft);
-
-        // 渲染左侧HUD元素
-        renderSideElements(event, LayoutSide.LEFT, LEFT_ELEMENT_CACHE,
-            TBZClientConfig.HUD_LAYOUT_LEFT_RELATIVE_X.get(),
-            TBZClientConfig.HUD_LAYOUT_LEFT_RELATIVE_Y.get());
-
-        // 渲染右侧HUD元素
-        renderSideElements(event, LayoutSide.RIGHT, RIGHT_ELEMENT_CACHE,
-            TBZClientConfig.HUD_LAYOUT_RIGHT_RELATIVE_X.get(),
-            TBZClientConfig.HUD_LAYOUT_RIGHT_RELATIVE_Y.get());
+        renderStatusElements(event, minecraft);
     }
 
     /**
-     * 渲染指定侧边的HUD元素
+     * 渲染左下角状态列表：最多显示配置数量，列表整体贴齐锚点底边并向上堆叠
      */
-    private static void renderSideElements(RenderGuiEvent.Post event, LayoutSide side,
-                                           Map<String, HUDElementData> elementCache,
-                                           double relativeX, double relativeY) {
-        Minecraft minecraft = Minecraft.getInstance();
-        if (minecraft.player == null) return;
+    private static void renderStatusElements(RenderGuiEvent.Post event, Minecraft minecraft) {
+        if (ELEMENT_CACHE.isEmpty()) return;
 
-        // 获取应该显示的元素
         List<HUDElementData> displayElements = new ArrayList<>();
-        for (HUDElementData data : elementCache.values()) {
+        for (HUDElementData data : ELEMENT_CACHE.values()) {
             if (data.element.shouldDisplay()) {
                 displayElements.add(data);
             }
         }
-
         if (displayElements.isEmpty()) return;
 
-        GuiGraphics guiGraphics = event.getGuiGraphics();
+        displayElements.sort(SMART_ORDER);
+        int maxCount = Math.max(1, TBZClientConfig.HUD_STATUS_MAX_COUNT.get());
+        if (displayElements.size() > maxCount) {
+            displayElements = displayElements.subList(0, maxCount);
+        }
+
         Font font = minecraft.font;
+        GuiGraphics guiGraphics = event.getGuiGraphics();
 
-        // 获取配置参数
-        int spacing = TBZClientConfig.HUD_LAYOUT_SPACING.get();
-        double maxScreenHeightRatio = TBZClientConfig.HUD_LAYOUT_MAX_SCREEN_HEIGHT_RATIO.get();
-
-        // 获取屏幕尺寸
-        int screenWidth = minecraft.getWindow().getGuiScaledWidth();
-        int screenHeight = minecraft.getWindow().getGuiScaledHeight();
-
-        // 计算起始位置
-        int startX = (int) (screenWidth * relativeX);
-        int startY = (int) (screenHeight * relativeY);
-        int currentY = startY;
-
-        // 第一遍：计算所有元素的尺寸和总高度
-        List<ElementSize> elementSizes = new ArrayList<>();
+        // 计算每一行的尺寸
+        List<RowLayout> rows = new ArrayList<>();
+        int spacing = TBZClientConfig.HUD_STATUS_ROW_SPACING.get();
         int totalHeight = 0;
-
         for (HUDElementData data : displayElements) {
             HUDElement element = data.element;
             double scale = element.getScale();
-            int padding = element.getPadding();
+            int textWidth = (int) (element.getTextWidth(font) * scale);
+            int lineHeight = (int) (element.getLineHeight(font) * scale);
+            int padH = Math.max(3, (int) (element.getPadding() * scale));
+            int padV = Math.max(1, (int) (Math.max(2, element.getPadding() / 2.0) * scale));
+            int accentWidth = Math.max(2, (int) (2.0 * scale));
+            int width = accentWidth + padH * 2 + textWidth;
+            int height = lineHeight + padV * 2;
 
-            int textWidth = element.getTextWidth(font);
-            int lineHeight = element.getLineHeight(font);
-
-            int scaledTextWidth = (int) (textWidth * scale);
-            int scaledLineHeight = (int) (lineHeight * scale);
-            int scaledPadding = (int) (padding * scale);
-
-            int elementWidth = scaledTextWidth + scaledPadding * 2;
-            int elementHeight = scaledLineHeight + scaledPadding;
-
-            elementSizes.add(new ElementSize(elementWidth, elementHeight, scaledPadding, scale));
-
-            totalHeight += elementHeight;
-
-            if (elementSizes.size() < displayElements.size()) {
-                totalHeight += spacing;
-            }
+            rows.add(new RowLayout(data, scale, textWidth, padH, padV, accentWidth, width, height));
+            totalHeight += height;
         }
+        totalHeight += spacing * Math.max(0, rows.size() - 1);
 
-        // 检查是否超出最大高度限制
-        int maxAllowedHeight = (int) (screenHeight * maxScreenHeightRatio);
-        if (totalHeight > maxAllowedHeight) {
-            // 超出限制，需要缩放或隐藏部分元素
-            for (int i = 0; i < displayElements.size(); i++) {
-                HUDElementData data = displayElements.get(i);
-                ElementSize size = elementSizes.get(i);
+        int screenWidth = minecraft.getWindow().getGuiScaledWidth();
+        int screenHeight = minecraft.getWindow().getGuiScaledHeight();
+        int anchorX = (int) (screenWidth * TBZClientConfig.HUD_STATUS_ANCHOR_X.get());
+        int anchorBottomY = (int) (screenHeight * TBZClientConfig.HUD_STATUS_ANCHOR_Y.get());
 
-                if (currentY + size.height > startY + maxAllowedHeight) {
-                    break; // 超出限制，停止绘制
-                }
+        // 底边对齐锚点，向上增长
+        int currentY = anchorBottomY - totalHeight;
 
-                drawHUDElement(guiGraphics, font, data.element, startX, currentY, size);
-                currentY += size.height + spacing;
-            }
-        } else {
-            // 正常绘制所有元素
-            for (int i = 0; i < displayElements.size(); i++) {
-                HUDElementData data = displayElements.get(i);
-                ElementSize size = elementSizes.get(i);
-
-                drawHUDElement(guiGraphics, font, data.element, startX, currentY, size);
-                currentY += size.height + spacing;
-            }
+        for (RowLayout row : rows) {
+            drawRow(guiGraphics, font, row, anchorX, currentY);
+            currentY += row.height + spacing;
         }
     }
 
     /**
-     * 绘制单个HUD元素
+     * 绘制单条状态：左侧彩色竖条 + 半透明深色底板 + 带阴影文字
      */
-    private static void drawHUDElement(GuiGraphics guiGraphics, Font font, HUDElement element, int x, int y, ElementSize size) {
-        int bgX = x - size.padding;
-        int bgY = y - size.padding / 2;
-        int bgWidth = size.width;
-        int bgHeight = size.height;
+    private static void drawRow(GuiGraphics guiGraphics, Font font, RowLayout row, int x, int y) {
+        HUDElement element = row.data.element;
+        int bgColor = element.getBackgroundColor();
+        if ((bgColor >>> 24) == 0) {
+            bgColor |= 0xFF000000;
+        }
+        int accentColor = element.getTextColor() | 0xFF000000;
 
-        // 绘制背景
-        guiGraphics.fill(bgX, bgY, bgX + bgWidth, bgY + bgHeight, element.getBackgroundColor());
+        // 底板
+        guiGraphics.fill(x, y, x + row.width, y + row.height, bgColor);
+        // 左侧强调条
+        guiGraphics.fill(x, y, x + row.accentWidth, y + row.height, accentColor);
 
-        // 绘制内容
+        // 文本
         guiGraphics.pose().pushPose();
-        guiGraphics.pose().translate(x, y, 0);
-        guiGraphics.pose().scale((float) size.scale, (float) size.scale, 1.0f);
+        guiGraphics.pose().translate(x + row.accentWidth + row.padH, y + row.padV, 0);
+        guiGraphics.pose().scale((float) row.scale, (float) row.scale, 1.0f);
         element.drawContent(guiGraphics, font, 0, 0);
         guiGraphics.pose().popPose();
     }
 
     /**
-     * 清理过期的HUD元素
+     * 清理过期或不再显示的HUD元素
      */
     private static void cleanupExpiredElements(Minecraft minecraft) {
-        long currentTime;
-        if (minecraft.player != null) {
-            currentTime = minecraft.player.level().getGameTime();
-        } else {
-            currentTime = 0;
-        }
+        long currentTime = minecraft.player != null ? minecraft.player.level().getGameTime() : 0;
         long timeoutTicks = TBZClientConfig.HUD_LAYOUT_TIMEOUT_SECONDS.get();
 
-        // 清理左侧元素
-        LEFT_ELEMENT_CACHE.entrySet().removeIf(entry -> {
-            HUDElementData data = entry.getValue();
-            return currentTime - data.timestamp > timeoutTicks || !data.element.shouldDisplay();
-        });
-
-        // 清理右侧元素
-        RIGHT_ELEMENT_CACHE.entrySet().removeIf(entry -> {
+        ELEMENT_CACHE.entrySet().removeIf(entry -> {
             HUDElementData data = entry.getValue();
             return currentTime - data.timestamp > timeoutTicks || !data.element.shouldDisplay();
         });
     }
-
-    /** 元素尺寸数据记录类 **/
-    private record ElementSize(int width, int height, int padding, double scale) { }
 }

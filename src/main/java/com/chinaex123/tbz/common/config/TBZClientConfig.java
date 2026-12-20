@@ -13,6 +13,10 @@ public class TBZClientConfig {
     public static ForgeConfigSpec.IntValue HUD_LAYOUT_SPACING;
     public static ForgeConfigSpec.DoubleValue HUD_LAYOUT_MAX_SCREEN_HEIGHT_RATIO;
     public static ForgeConfigSpec.IntValue HUD_LAYOUT_TIMEOUT_SECONDS;
+    public static ForgeConfigSpec.DoubleValue HUD_STATUS_ANCHOR_X;
+    public static ForgeConfigSpec.DoubleValue HUD_STATUS_ANCHOR_Y;
+    public static ForgeConfigSpec.IntValue HUD_STATUS_MAX_COUNT;
+    public static ForgeConfigSpec.IntValue HUD_STATUS_ROW_SPACING;
 
     // ========== 通用HUD配置 ==========
     public static ForgeConfigSpec.DoubleValue HUD_COMMON_SCALE;
@@ -99,6 +103,22 @@ public class TBZClientConfig {
                 .comment("HUD元素超时时间（tick）")
                 .comment("HUD element timeout (ticks)")
                 .defineInRange("timeoutSeconds", 100, 1, Integer.MAX_VALUE);
+        HUD_STATUS_ANCHOR_X = builder
+                .comment("状态HUD左下锚点的 X 坐标（屏幕宽度的百分比）")
+                .comment("Status HUD bottom-left anchor X coordinate (percentage of screen width)")
+                .defineInRange("statusAnchorX", 0.015, 0.0, 1.0);
+        HUD_STATUS_ANCHOR_Y = builder
+                .comment("状态HUD左下锚点的 Y 坐标（屏幕高度的百分比，列表向上堆叠）")
+                .comment("Status HUD bottom-left anchor Y coordinate (percentage of screen height, list stacks upward)")
+                .defineInRange("statusAnchorY", 0.78, 0.0, 1.0);
+        HUD_STATUS_MAX_COUNT = builder
+                .comment("状态HUD最多同时显示的条目数量")
+                .comment("Maximum number of status entries shown on HUD")
+                .defineInRange("statusMaxCount", 4, 1, 10);
+        HUD_STATUS_ROW_SPACING = builder
+                .comment("状态HUD条目之间的垂直间距（像素）")
+                .comment("Vertical spacing between status HUD rows (pixels)")
+                .defineInRange("statusRowSpacing", 2, 0, 20);
         builder.pop();
 
 

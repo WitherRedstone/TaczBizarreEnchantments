@@ -39,6 +39,26 @@ public class HUDElementFactory {
             double scale,
             HUDLayoutManager.LayoutSide layoutSide,
             BooleanSupplier shouldDisplaySupplier) {
+        return createHUDElement(text, colorText, colorBackground, padding, scale, layoutSide,
+                shouldDisplaySupplier, 0, Long.MAX_VALUE);
+    }
+
+    /**
+     * 创建带智能排序信息的HUD元素
+     *
+     * @param priority 显示优先级（数值越大越优先保留）
+     * @param remainingTicks 剩余持续时间（tick），无倒计时时填 Long.MAX_VALUE
+     */
+    public static HUDLayoutManager.HUDElement createHUDElement(
+            String text,
+            int colorText,
+            int colorBackground,
+            int padding,
+            double scale,
+            HUDLayoutManager.LayoutSide layoutSide,
+            BooleanSupplier shouldDisplaySupplier,
+            int priority,
+            long remainingTicks) {
 
         // 创建并返回一个匿名HUDElement实例
         // 所有方法都使用外部传入的参数或默认实现
@@ -132,6 +152,16 @@ public class HUDElementFactory {
                 return layoutSide;
             }
 
+            @Override
+            public int getPriority() {
+                return priority;
+            }
+
+            @Override
+            public long getRemainingTicks() {
+                return remainingTicks;
+            }
+
             /**
              * 绘制HUD元素内容
              * 在指定位置渲染文本内容
@@ -147,7 +177,7 @@ public class HUDElementFactory {
             @Override
             public void drawContent(GuiGraphics guiGraphics, Font font, int x, int y) {
                 // 在(0,0)位置绘制文本，偏移量由HUD布局系统通过x,y参数处理
-                guiGraphics.drawString(font, text, 0, 0, colorText);
+                guiGraphics.drawString(font, text, 0, 0, colorText, true);
             }
         };
     }
