@@ -81,7 +81,7 @@ public record GunAimingPacket(boolean isAiming) {
      *
      * @param player 玩家对象
      */
-    private static void updateRangefinderCache(ServerPlayer player) {
+    public static void updateRangefinderCache(ServerPlayer player) {
         ItemStack gun = player.getMainHandItem();
         if (gun.isEmpty()) return;
 

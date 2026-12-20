@@ -1021,11 +1021,11 @@ public class TBZServerConfig {
                 .define("weaponWhitelistMode", false);
         PROTECTIVE_WEAVE_APPLICABLE_GUNS = builder
                 .comment(
-                        "武器ID列表 (如: tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "武器ID列表 (如: tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("gunList", List.of(), obj -> obj instanceof String);
@@ -1035,11 +1035,11 @@ public class TBZServerConfig {
                 .define("weaponTypeWhitelistMode", false);
         PROTECTIVE_WEAVE_APPLICABLE_WEAPON_TYPES = builder
                 .comment(
-                        "武器类型列表 (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "武器类型列表 (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Weapon type list (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "Weapon type list (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("weaponTypeList", List.of(
@@ -1088,11 +1088,11 @@ public class TBZServerConfig {
                 .define("weaponWhitelistMode", false);
         REIGN_HAVOC_APPLICABLE_GUNS = builder
                 .comment(
-                        "武器ID列表 (如: tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "武器ID列表 (如: tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("gunList", List.of(), obj -> obj instanceof String);
@@ -1102,15 +1102,15 @@ public class TBZServerConfig {
                 .define("weaponTypeWhitelistMode", false);
         REIGN_HAVOC_APPLICABLE_WEAPON_TYPES = builder
                 .comment(
-                        "武器类型列表 (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "武器类型列表 (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Weapon type list (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "Weapon type list (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("weaponTypeList", List.of(
-                        "pistol", "smg", "rifle", "sniper", "shotgun", "rpg"
+                        "pistol", "smg", "rifle", "dmr", "sniper", "shotgun", "rpg"
                 ), obj -> obj instanceof String);
         builder.pop();
         builder.pop();
@@ -1151,11 +1151,11 @@ public class TBZServerConfig {
                 .define("weaponWhitelistMode", false);
         SUROS_LEGACY_APPLICABLE_GUNS = builder
                 .comment(
-                        "武器ID列表 (如: tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "武器ID列表 (如: tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("gunList", List.of(), obj -> obj instanceof String);
@@ -1165,11 +1165,11 @@ public class TBZServerConfig {
                 .define("weaponTypeWhitelistMode", false);
         SUROS_LEGACY_APPLICABLE_WEAPON_TYPES = builder
                 .comment(
-                        "武器类型列表 (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "武器类型列表 (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Weapon type list (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "Weapon type list (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("weaponTypeList", List.of(
@@ -1206,7 +1206,7 @@ public class TBZServerConfig {
         PRIMEVALS_TORMENT_EFFECT_DURATION = builder
                 .comment("给予'凋零'效果的持续时间（tick）")
                 .comment("Duration of the applied Wither effect (tick)")
-                .defineInRange("effectDuration", 10, 1, Integer.MAX_VALUE);
+                .defineInRange("effectDuration", 80, 1, Integer.MAX_VALUE);
         PRIMEVALS_TORMENT_EFFECT_LEVEL = builder
                 .comment("给予'凋零'效果的等级")
                 .comment("Applied Wither Effect Level")
@@ -1222,11 +1222,11 @@ public class TBZServerConfig {
                 .define("weaponWhitelistMode", false);
         PRIMEVALS_TORMENT_APPLICABLE_GUNS = builder
                 .comment(
-                        "武器ID列表 (如: tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "武器ID列表 (如: tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("gunList", List.of(), obj -> obj instanceof String);
@@ -1236,15 +1236,15 @@ public class TBZServerConfig {
                 .define("weaponTypeWhitelistMode", false);
         PRIMEVALS_TORMENT_APPLICABLE_WEAPON_TYPES = builder
                 .comment(
-                        "武器类型列表 (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "武器类型列表 (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Weapon type list (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "Weapon type list (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("weaponTypeList", List.of(
-                        "pistol", "smg", "rifle", "sniper", "shotgun", "mg"
+                        "pistol", "smg", "rifle", "dmr", "sniper", "shotgun", "mg"
                 ), obj -> obj instanceof String);
         builder.pop();
         builder.pop();
@@ -1277,11 +1277,11 @@ public class TBZServerConfig {
                 .define("weaponWhitelistMode", false);
         FULL_STOP_APPLICABLE_GUNS = builder
                 .comment(
-                        "武器ID列表 (如: tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "武器ID列表 (如: tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("gunList", List.of(), obj -> obj instanceof String);
@@ -1291,11 +1291,11 @@ public class TBZServerConfig {
                 .define("weaponTypeWhitelistMode", false);
         FULL_STOP_APPLICABLE_WEAPON_TYPES = builder
                 .comment(
-                        "武器类型列表 (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "武器类型列表 (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Weapon type list (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "Weapon type list (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("weaponTypeList", List.of(
@@ -1344,11 +1344,11 @@ public class TBZServerConfig {
                 .define("weaponWhitelistMode", false);
         CREEPING_ATTRITION_APPLICABLE_GUNS = builder
                 .comment(
-                        "武器ID列表 (如: tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "武器ID列表 (如: tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("gunList", List.of(), obj -> obj instanceof String);
@@ -1358,15 +1358,15 @@ public class TBZServerConfig {
                 .define("weaponTypeWhitelistMode", false);
         CREEPING_ATTRITION_APPLICABLE_WEAPON_TYPES = builder
                 .comment(
-                        "武器类型列表 (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "武器类型列表 (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Weapon type list (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "Weapon type list (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("weaponTypeList", List.of(
-                        "smg", "rifle", "sniper", "shotgun", "rpg", "mg"
+                        "pistol", "smg", "rifle", "sniper", "shotgun", "rpg", "mg"
                 ), obj -> obj instanceof String);
         builder.pop();
         builder.pop();
@@ -1399,11 +1399,11 @@ public class TBZServerConfig {
                 .define("weaponWhitelistMode", false);
         TOUCH_OF_MALICE_APPLICABLE_GUNS = builder
                 .comment(
-                        "武器ID列表 (如: tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "武器ID列表 (如: tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("gunList", List.of(), obj -> obj instanceof String);
@@ -1413,15 +1413,15 @@ public class TBZServerConfig {
                 .define("weaponTypeWhitelistMode", false);
         TOUCH_OF_MALICE_APPLICABLE_WEAPON_TYPES = builder
                 .comment(
-                        "武器类型列表 (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "武器类型列表 (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Weapon type list (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "Weapon type list (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("weaponTypeList", List.of(
-                        "pistol", "smg", "sniper", "shotgun", "rpg", "mg"
+                        "pistol", "smg", "rifle", "sniper", "shotgun", "rpg", "mg"
                 ), obj -> obj instanceof String);
         builder.pop();
         builder.pop();
@@ -1462,11 +1462,11 @@ public class TBZServerConfig {
                 .define("weaponWhitelistMode", false);
         THE_RIGHT_CHOICE_APPLICABLE_GUNS = builder
                 .comment(
-                        "武器ID列表 (如: tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "武器ID列表 (如: tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("gunList", List.of(), obj -> obj instanceof String);
@@ -1476,15 +1476,15 @@ public class TBZServerConfig {
                 .define("weaponTypeWhitelistMode", false);
         THE_RIGHT_CHOICE_APPLICABLE_WEAPON_TYPES = builder
                 .comment(
-                        "武器类型列表 (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "武器类型列表 (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Weapon type list (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "Weapon type list (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("weaponTypeList", List.of(
-                        "pistol", "smg", "sniper", "shotgun", "rpg", "mg"
+                        "pistol", "smg", "sniper", "dmr", "shotgun", "rpg", "mg"
                 ), obj -> obj instanceof String);
         builder.pop();
         builder.pop();
@@ -1525,11 +1525,11 @@ public class TBZServerConfig {
                 .define("weaponWhitelistMode", false);
         VEXADECIMAL_APPLICABLE_GUNS = builder
                 .comment(
-                        "武器ID列表 (如: tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "武器ID列表 (如: tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("gunList", List.of(), obj -> obj instanceof String);
@@ -1539,15 +1539,15 @@ public class TBZServerConfig {
                 .define("weaponTypeWhitelistMode", false);
         VEXADECIMAL_APPLICABLE_WEAPON_TYPES = builder
                 .comment(
-                        "武器类型列表 (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "武器类型列表 (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Weapon type list (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "Weapon type list (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("weaponTypeList", List.of(
-                        "pistol", "smg", "rifle", "sniper", "shotgun", "rpg"
+                        "pistol", "smg", "rifle", "dmr", "sniper", "shotgun", "rpg"
                 ), obj -> obj instanceof String);
         builder.pop();
         builder.pop();
@@ -1584,11 +1584,11 @@ public class TBZServerConfig {
                 .define("weaponWhitelistMode", false);
         PERSONAL_ASSISTANT_APPLICABLE_GUNS = builder
                 .comment(
-                        "武器ID列表 (如: tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "武器ID列表 (如: tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("gunList", List.of(), obj -> obj instanceof String);
@@ -1598,15 +1598,15 @@ public class TBZServerConfig {
                 .define("weaponTypeWhitelistMode", false);
         PERSONAL_ASSISTANT_APPLICABLE_WEAPON_TYPES = builder
                 .comment(
-                        "武器类型列表 (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "武器类型列表 (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Weapon type list (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "Weapon type list (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("weaponTypeList", List.of(
-                        "pistol", "smg", "rifle", "shotgun", "rpg", "mg"
+                        "pistol", "smg", "rifle", "dmr", "shotgun", "rpg", "mg"
                 ), obj -> obj instanceof String);
         builder.pop();
         builder.pop();
@@ -1643,11 +1643,11 @@ public class TBZServerConfig {
                 .define("weaponWhitelistMode", false);
         BORPAL_WEAPON_APPLICABLE_GUNS = builder
                 .comment(
-                        "武器ID列表 (如: tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "武器ID列表 (如: tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("gunList", List.of(), obj -> obj instanceof String);
@@ -1657,11 +1657,11 @@ public class TBZServerConfig {
                 .define("weaponTypeWhitelistMode", false);
         BORPAL_WEAPON_APPLICABLE_WEAPON_TYPES = builder
                 .comment(
-                        "武器类型列表 (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "武器类型列表 (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Weapon type list (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "Weapon type list (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("weaponTypeList", List.of(), obj -> obj instanceof String);
@@ -1700,11 +1700,11 @@ public class TBZServerConfig {
                 .define("weaponWhitelistMode", false);
         PRECISION_INSTRUMENT_APPLICABLE_GUNS = builder
                 .comment(
-                        "武器ID列表 (如: tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "武器ID列表 (如: tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("gunList", List.of(
@@ -1716,11 +1716,11 @@ public class TBZServerConfig {
                 .define("weaponTypeWhitelistMode", false);
         PRECISION_INSTRUMENT_APPLICABLE_WEAPON_TYPES = builder
                 .comment(
-                        "武器类型列表 (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "武器类型列表 (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Weapon type list (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "Weapon type list (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("weaponTypeList", List.of(
@@ -1765,11 +1765,11 @@ public class TBZServerConfig {
                 .define("weaponWhitelistMode", false);
         TARGET_LOCK_APPLICABLE_GUNS = builder
                 .comment(
-                        "武器ID列表 (如: tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "武器ID列表 (如: tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("gunList", List.of(), obj -> obj instanceof String);
@@ -1779,11 +1779,11 @@ public class TBZServerConfig {
                 .define("weaponTypeWhitelistMode", false);
         TARGET_LOCK_APPLICABLE_WEAPON_TYPES = builder
                 .comment(
-                        "武器类型列表 (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "武器类型列表 (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Weapon type list (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "Weapon type list (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("weaponTypeList", List.of(
@@ -1820,11 +1820,11 @@ public class TBZServerConfig {
                 .define("weaponWhitelistMode", false);
         GUTSHOT_STRAIGHT_APPLICABLE_GUNS = builder
                 .comment(
-                        "武器ID列表 (如: tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "武器ID列表 (如: tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("gunList", List.of(), obj -> obj instanceof String);
@@ -1834,11 +1834,11 @@ public class TBZServerConfig {
                 .define("weaponTypeWhitelistMode", false);
         GUTSHOT_STRAIGHT_APPLICABLE_WEAPON_TYPES = builder
                 .comment(
-                        "武器类型列表 (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "武器类型列表 (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Weapon type list (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "Weapon type list (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("weaponTypeList", List.of(), obj -> obj instanceof String);
@@ -1893,11 +1893,11 @@ public class TBZServerConfig {
                 .define("weaponWhitelistMode", true);
         THERMAL_ATOMIZATION_APPLICABLE_GUNS = builder
                 .comment(
-                        "武器ID列表 (如: tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "武器ID列表 (如: tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("gunList", List.of(
@@ -1909,15 +1909,15 @@ public class TBZServerConfig {
                 .define("weaponTypeWhitelistMode", false);
         THERMAL_ATOMIZATION_APPLICABLE_WEAPON_TYPES = builder
                 .comment(
-                        "武器类型列表 (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "武器类型列表 (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Weapon type list (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "Weapon type list (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("weaponTypeList", List.of(
-                        "pistol", "smg", "rifle", "sniper", "shotgun", "rpg", "mg"
+                        "pistol", "smg", "rifle", "dmr", "sniper", "shotgun", "rpg", "mg"
                 ), obj -> obj instanceof String);
         builder.pop();
         builder.pop();
@@ -1953,11 +1953,11 @@ public class TBZServerConfig {
                 .define("weaponWhitelistMode", false);
         SWASHBUCKLER_APPLICABLE_GUNS = builder
                 .comment(
-                        "武器ID列表 (如: tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "武器ID列表 (如: tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("gunList", List.of(
@@ -1969,11 +1969,11 @@ public class TBZServerConfig {
                 .define("weaponTypeWhitelistMode", false);
         SWASHBUCKLER_APPLICABLE_WEAPON_TYPES = builder
                 .comment(
-                        "武器类型列表 (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "武器类型列表 (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Weapon type list (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "Weapon type list (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("weaponTypeList", List.of(
@@ -2017,11 +2017,11 @@ public class TBZServerConfig {
                 .define("weaponWhitelistMode", false);
         ONE_FOR_ALL_APPLICABLE_GUNS = builder
                 .comment(
-                        "武器ID列表 (如: tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "武器ID列表 (如: tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("gunList", List.of(
@@ -2033,11 +2033,11 @@ public class TBZServerConfig {
                 .define("weaponTypeWhitelistMode", false);
         ONE_FOR_ALL_APPLICABLE_WEAPON_TYPES = builder
                 .comment(
-                        "武器类型列表 (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "武器类型列表 (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Weapon type list (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "Weapon type list (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("weaponTypeList", List.of(
@@ -2086,11 +2086,11 @@ public class TBZServerConfig {
                 .define("weaponWhitelistMode", false);
         MASTER_OF_ARMS_APPLICABLE_GUNS = builder
                 .comment(
-                        "武器ID列表 (如: tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "武器ID列表 (如: tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("gunList", List.of(
@@ -2102,15 +2102,15 @@ public class TBZServerConfig {
                 .define("weaponTypeWhitelistMode", false);
         MASTER_OF_ARMS_APPLICABLE_WEAPON_TYPES = builder
                 .comment(
-                        "武器类型列表 (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "武器类型列表 (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Weapon type list (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "Weapon type list (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("weaponTypeList", List.of(
-                        "rpg"
+                        "dmr", "rpg"
                 ), obj -> obj instanceof String);
         builder.pop();
         builder.pop();
@@ -2143,11 +2143,11 @@ public class TBZServerConfig {
                 .define("weaponWhitelistMode", false);
         AGGREGATE_CHARGE_APPLICABLE_GUNS = builder
                 .comment(
-                        "武器ID列表 (如: tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "武器ID列表 (如: tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("gunList", List.of(), obj -> obj instanceof String);
@@ -2157,11 +2157,11 @@ public class TBZServerConfig {
                 .define("weaponTypeWhitelistMode", false);
         AGGREGATE_CHARGE_APPLICABLE_WEAPON_TYPES = builder
                 .comment(
-                        "武器类型列表 (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "武器类型列表 (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Weapon type list (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "Weapon type list (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("weaponTypeList", List.of(), obj -> obj instanceof String);
@@ -2212,11 +2212,11 @@ public class TBZServerConfig {
                 .define("weaponWhitelistMode", false);
         FIRING_LINE_APPLICABLE_GUNS = builder
                 .comment(
-                        "武器ID列表 (如: tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "武器ID列表 (如: tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("gunList", List.of(
@@ -2228,15 +2228,15 @@ public class TBZServerConfig {
                 .define("weaponTypeWhitelistMode", false);
         FIRING_LINE_APPLICABLE_WEAPON_TYPES = builder
                 .comment(
-                        "武器类型列表 (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "武器类型列表 (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Weapon type list (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "Weapon type list (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("weaponTypeList", List.of(
-                        "pistol", "smg", "rifle", "shotgun", "rpg"
+                        "pistol", "smg", "rifle", "dmr", "shotgun", "rpg"
                 ), obj -> obj instanceof String);
         builder.pop();
         builder.pop();
@@ -2273,11 +2273,11 @@ public class TBZServerConfig {
                 .define("weaponWhitelistMode", false);
         BOX_BREATHING_APPLICABLE_GUNS = builder
                 .comment(
-                        "武器ID列表 (如: tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "武器ID列表 (如: tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("gunList", List.of(), obj -> obj instanceof String);
@@ -2287,15 +2287,15 @@ public class TBZServerConfig {
                 .define("weaponTypeWhitelistMode", false);
         BOX_BREATHING_APPLICABLE_WEAPON_TYPES = builder
                 .comment(
-                        "武器类型列表 (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "武器类型列表 (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Weapon type list (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "Weapon type list (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("weaponTypeList", List.of(
-                        "pistol", "smg", "rifle", "shotgun", "rpg", "mg"
+                        "pistol", "smg", "rifle", "dmr", "shotgun", "rpg", "mg"
                 ), obj -> obj instanceof String);
         builder.pop();
         builder.pop();
@@ -2336,11 +2336,11 @@ public class TBZServerConfig {
                 .define("weaponWhitelistMode", false);
         EXPLOSIVE_LIGHT_APPLICABLE_GUNS = builder
                 .comment(
-                        "武器ID列表 (如: tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "武器ID列表 (如: tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("gunList", List.of(), obj -> obj instanceof String);
@@ -2350,15 +2350,15 @@ public class TBZServerConfig {
                 .define("weaponTypeWhitelistMode", false);
         EXPLOSIVE_LIGHT_APPLICABLE_WEAPON_TYPES = builder
                 .comment(
-                        "武器类型列表 (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "武器类型列表 (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Weapon type list (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "Weapon type list (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("weaponTypeList", List.of(
-                        "pistol", "smg", "rifle", "sniper", "shotgun", "mg"
+                        "pistol", "smg", "rifle", "dmr", "sniper", "shotgun", "mg"
                 ), obj -> obj instanceof String);
         builder.pop();
         builder.pop();
@@ -2403,11 +2403,11 @@ public class TBZServerConfig {
                 .define("weaponWhitelistMode", false);
         SUBSISTENCE_APPLICABLE_GUNS = builder
                 .comment(
-                        "武器ID列表 (如: tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "武器ID列表 (如: tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("gunList", List.of(
@@ -2419,11 +2419,11 @@ public class TBZServerConfig {
                 .define("weaponTypeWhitelistMode", false);
         SUBSISTENCE_APPLICABLE_WEAPON_TYPES = builder
                 .comment(
-                        "武器类型列表 (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "武器类型列表 (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Weapon type list (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "Weapon type list (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("weaponTypeList", List.of(
@@ -2464,11 +2464,11 @@ public class TBZServerConfig {
                 .define("weaponWhitelistMode", false);
         AMBITIOUS_ASSASSIN_APPLICABLE_GUNS = builder
                 .comment(
-                        "武器ID列表 (如: tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "武器ID列表 (如: tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("gunList", List.of(
@@ -2480,11 +2480,11 @@ public class TBZServerConfig {
                 .define("weaponTypeWhitelistMode", false);
         AMBITIOUS_ASSASSIN_APPLICABLE_WEAPON_TYPES = builder
                 .comment(
-                        "武器类型列表 (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "武器类型列表 (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Weapon type list (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "Weapon type list (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("weaponTypeList", List.of(
@@ -2533,11 +2533,11 @@ public class TBZServerConfig {
                 .define("weaponWhitelistMode", false);
         RECONSTRUCTION_APPLICABLE_GUNS = builder
                 .comment(
-                        "武器ID列表 (如: tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "武器ID列表 (如: tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("gunList", List.of(
@@ -2549,11 +2549,11 @@ public class TBZServerConfig {
                 .define("weaponTypeWhitelistMode", false);
         RECONSTRUCTION_APPLICABLE_WEAPON_TYPES = builder
                 .comment(
-                        "武器类型列表 (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "武器类型列表 (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Weapon type list (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "Weapon type list (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("weaponTypeList", List.of(
@@ -2594,11 +2594,11 @@ public class TBZServerConfig {
                 .define("weaponWhitelistMode", false);
         TRIPLE_TAP_APPLICABLE_GUNS = builder
                 .comment(
-                        "武器ID列表 (如: tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "武器ID列表 (如: tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("gunList", List.of(
@@ -2610,11 +2610,11 @@ public class TBZServerConfig {
                 .define("weaponTypeWhitelistMode", false);
         TRIPLE_TAP_APPLICABLE_WEAPON_TYPES = builder
                 .comment(
-                        "武器类型列表 (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "武器类型列表 (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Weapon type list (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "Weapon type list (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("weaponTypeList", List.of(
@@ -2659,11 +2659,11 @@ public class TBZServerConfig {
                 .define("weaponWhitelistMode", false);
         FOURTH_TIME_THE_CHARM_APPLICABLE_GUNS = builder
                 .comment(
-                        "武器ID列表 (如: tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "武器ID列表 (如: tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("gunList", List.of(
@@ -2675,11 +2675,11 @@ public class TBZServerConfig {
                 .define("weaponTypeWhitelistMode", false);
         FOURTH_TIME_THE_CHARM_APPLICABLE_WEAPON_TYPES = builder
                 .comment(
-                        "武器类型列表 (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "武器类型列表 (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Weapon type list (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "Weapon type list (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("weaponTypeList", List.of(
@@ -2724,11 +2724,11 @@ public class TBZServerConfig {
                 .define("weaponWhitelistMode", false);
         REWIND_ROUNDS_APPLICABLE_GUNS = builder
                 .comment(
-                        "武器ID列表 (如: tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "武器ID列表 (如: tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("gunList", List.of(
@@ -2740,11 +2740,11 @@ public class TBZServerConfig {
                 .define("weaponTypeWhitelistMode", false);
         REWIND_ROUNDS_APPLICABLE_WEAPON_TYPES = builder
                 .comment(
-                        "武器类型列表 (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "武器类型列表 (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Weapon type list (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "Weapon type list (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("weaponTypeList", List.of(
@@ -2785,11 +2785,11 @@ public class TBZServerConfig {
                 .define("weaponWhitelistMode", false);
         MULLIGAN_APPLICABLE_GUNS = builder
                 .comment(
-                        "武器ID列表 (如: tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "武器ID列表 (如: tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("gunList", List.of(
@@ -2801,11 +2801,11 @@ public class TBZServerConfig {
                 .define("weaponTypeWhitelistMode", false);
         MULLIGAN_APPLICABLE_WEAPON_TYPES = builder
                 .comment(
-                        "武器类型列表 (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "武器类型列表 (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Weapon type list (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "Weapon type list (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("weaponTypeList", List.of(
@@ -2846,11 +2846,11 @@ public class TBZServerConfig {
                 .define("weaponWhitelistMode", false);
         TRICKLE_CHARGE_APPLICABLE_GUNS = builder
                 .comment(
-                        "武器ID列表 (如: tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "武器ID列表 (如: tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("gunList", List.of(
@@ -2862,11 +2862,11 @@ public class TBZServerConfig {
                 .define("weaponTypeWhitelistMode", false);
         TRICKLE_CHARGE_APPLICABLE_WEAPON_TYPES = builder
                 .comment(
-                        "武器类型列表 (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "武器类型列表 (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Weapon type list (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "Weapon type list (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("weaponTypeList", List.of(
@@ -2907,11 +2907,11 @@ public class TBZServerConfig {
                 .define("weaponWhitelistMode", false);
         SUPERCHARGED_MAGAZINE_APPLICABLE_GUNS = builder
                 .comment(
-                        "武器ID列表 (如: tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "武器ID列表 (如: tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("gunList", List.of(
@@ -2923,11 +2923,11 @@ public class TBZServerConfig {
                 .define("weaponTypeWhitelistMode", false);
         SUPERCHARGED_MAGAZINE_APPLICABLE_WEAPON_TYPES = builder
                 .comment(
-                        "武器类型列表 (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "武器类型列表 (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Weapon type list (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "Weapon type list (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("weaponTypeList", List.of(
@@ -2976,11 +2976,11 @@ public class TBZServerConfig {
                 .define("weaponWhitelistMode", false);
         REVERSAL_OF_FORTUNE_APPLICABLE_GUNS = builder
                 .comment(
-                        "武器ID列表 (如: tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "武器ID列表 (如: tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("gunList", List.of(), obj -> obj instanceof String);
@@ -2990,15 +2990,15 @@ public class TBZServerConfig {
                 .define("weaponTypeWhitelistMode", false);
         REVERSAL_OF_FORTUNE_APPLICABLE_WEAPON_TYPES = builder
                 .comment(
-                        "武器类型列表 (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "武器类型列表 (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Weapon type list (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "Weapon type list (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("weaponTypeList", List.of(
-                        "pistol", "smg", "rifle", "shotgun", "rpg", "mg"
+                        "pistol", "smg", "rifle", "dmr", "shotgun", "rpg", "mg"
                 ), obj -> obj instanceof String);
         builder.pop();
         builder.pop();
@@ -3035,11 +3035,11 @@ public class TBZServerConfig {
                 .define("weaponWhitelistMode", false);
         CLOWN_CARTRIDGE_APPLICABLE_GUNS = builder
                 .comment(
-                        "武器ID列表 (如: tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "武器ID列表 (如: tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("gunList", List.of(), obj -> obj instanceof String);
@@ -3049,15 +3049,15 @@ public class TBZServerConfig {
                 .define("weaponTypeWhitelistMode", false);
         CLOWN_CARTRIDGE_APPLICABLE_WEAPON_TYPES = builder
                 .comment(
-                        "武器类型列表 (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "武器类型列表 (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Weapon type list (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "Weapon type list (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("weaponTypeList", List.of(
-                        "pistol", "smg", "rifle", "sniper", "shotgun", "mg"
+                        "pistol", "smg", "rifle", "dmr", "sniper", "shotgun", "mg"
                 ), obj -> obj instanceof String);
         builder.pop();
         builder.pop();
@@ -3118,11 +3118,11 @@ public class TBZServerConfig {
                 .define("weaponWhitelistMode", false);
         HEAL_CLIP_APPLICABLE_GUNS = builder
                 .comment(
-                        "武器ID列表 (如: tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "武器ID列表 (如: tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("gunList", List.of(
@@ -3134,11 +3134,11 @@ public class TBZServerConfig {
                 .define("weaponTypeWhitelistMode", false);
         HEAL_CLIP_APPLICABLE_WEAPON_TYPES = builder
                 .comment(
-                        "武器类型列表 (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "武器类型列表 (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Weapon type list (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "Weapon type list (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("weaponTypeList", List.of(), obj -> obj instanceof String);
@@ -3189,11 +3189,11 @@ public class TBZServerConfig {
                 .define("weaponWhitelistMode", false);
         ROLLING_STORM_APPLICABLE_GUNS = builder
                 .comment(
-                        "武器ID列表 (如: tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "武器ID列表 (如: tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("gunList", List.of(
@@ -3205,11 +3205,11 @@ public class TBZServerConfig {
                 .define("weaponTypeWhitelistMode", false);
         ROLLING_STORM_APPLICABLE_WEAPON_TYPES = builder
                 .comment(
-                        "武器类型列表 (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "武器类型列表 (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Weapon type list (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "Weapon type list (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("weaponTypeList", List.of(
@@ -3262,11 +3262,11 @@ public class TBZServerConfig {
                 .define("weaponWhitelistMode", false);
         DESTABILIZING_ROUNDS_APPLICABLE_GUNS = builder
                 .comment(
-                        "武器ID列表 (如: tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "武器ID列表 (如: tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("gunList", List.of(
@@ -3278,11 +3278,11 @@ public class TBZServerConfig {
                 .define("weaponTypeWhitelistMode", false);
         DESTABILIZING_ROUNDS_APPLICABLE_WEAPON_TYPES = builder
                 .comment(
-                        "武器类型列表 (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "武器类型列表 (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Weapon type list (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "Weapon type list (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("weaponTypeList", List.of(
@@ -3335,11 +3335,11 @@ public class TBZServerConfig {
                 .define("weaponWhitelistMode", false);
         INCANDESCENT_APPLICABLE_GUNS = builder
                 .comment(
-                        "武器ID列表 (如: tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "武器ID列表 (如: tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("gunList", List.of(
@@ -3351,11 +3351,11 @@ public class TBZServerConfig {
                 .define("weaponTypeWhitelistMode", false);
         INCANDESCENT_APPLICABLE_WEAPON_TYPES = builder
                 .comment(
-                        "武器类型列表 (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "武器类型列表 (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Weapon type list (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "Weapon type list (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("weaponTypeList", List.of(
@@ -3416,11 +3416,11 @@ public class TBZServerConfig {
                 .define("weaponWhitelistMode", false);
         CHILL_CLIP_APPLICABLE_GUNS = builder
                 .comment(
-                        "武器ID列表 (如: tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "武器ID列表 (如: tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("gunList", List.of(
@@ -3432,11 +3432,11 @@ public class TBZServerConfig {
                 .define("weaponTypeWhitelistMode", false);
         CHILL_CLIP_APPLICABLE_WEAPON_TYPES = builder
                 .comment(
-                        "武器类型列表 (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "武器类型列表 (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Weapon type list (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "Weapon type list (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("weaponTypeList", List.of(
@@ -3489,11 +3489,11 @@ public class TBZServerConfig {
                 .define("weaponWhitelistMode", false);
         RIMESTEALER_APPLICABLE_GUNS = builder
                 .comment(
-                        "武器ID列表 (如: tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "武器ID列表 (如: tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("gunList", List.of(
@@ -3505,11 +3505,11 @@ public class TBZServerConfig {
                 .define("weaponTypeWhitelistMode", false);
         RIMESTEALER_APPLICABLE_WEAPON_TYPES = builder
                 .comment(
-                        "武器类型列表 (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "武器类型列表 (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Weapon type list (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "Weapon type list (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("weaponTypeList", List.of(
@@ -3570,11 +3570,11 @@ public class TBZServerConfig {
                 .define("weaponWhitelistMode", false);
         SLICE_APPLICABLE_GUNS = builder
                 .comment(
-                        "武器ID列表 (如: tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "武器ID列表 (如: tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("gunList", List.of(
@@ -3586,11 +3586,11 @@ public class TBZServerConfig {
                 .define("weaponTypeWhitelistMode", false);
         SLICE_APPLICABLE_WEAPON_TYPES = builder
                 .comment(
-                        "武器类型列表 (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "武器类型列表 (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Weapon type list (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "Weapon type list (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("weaponTypeList", List.of(
@@ -3635,11 +3635,11 @@ public class TBZServerConfig {
                 .define("weaponWhitelistMode", false);
         WITHERING_GAZE_APPLICABLE_GUNS = builder
                 .comment(
-                        "武器ID列表 (如: tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "武器ID列表 (如: tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("gunList", List.of(), obj -> obj instanceof String);
@@ -3649,11 +3649,11 @@ public class TBZServerConfig {
                 .define("weaponTypeWhitelistMode", false);
         WITHERING_GAZE_APPLICABLE_WEAPON_TYPES = builder
                 .comment(
-                        "武器类型列表 (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "武器类型列表 (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Weapon type list (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "Weapon type list (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("weaponTypeList", List.of(
@@ -3694,11 +3694,11 @@ public class TBZServerConfig {
                 .define("weaponWhitelistMode", false);
         BURNING_AMBITION_APPLICABLE_GUNS = builder
                 .comment(
-                        "武器ID列表 (如: tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "武器ID列表 (如: tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("gunList", List.of(
@@ -3710,11 +3710,11 @@ public class TBZServerConfig {
                 .define("weaponTypeWhitelistMode", false);
         BURNING_AMBITION_APPLICABLE_WEAPON_TYPES = builder
                 .comment(
-                        "武器类型列表 (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "武器类型列表 (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Weapon type list (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "Weapon type list (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("weaponTypeList", List.of(
@@ -3763,11 +3763,11 @@ public class TBZServerConfig {
                 .define("weaponWhitelistMode", false);
         DEMORALIZE_APPLICABLE_GUNS = builder
                 .comment(
-                        "武器ID列表 (如: tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "武器ID列表 (如: tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("gunList", List.of(
@@ -3779,11 +3779,11 @@ public class TBZServerConfig {
                 .define("weaponTypeWhitelistMode", false);
         DEMORALIZE_APPLICABLE_WEAPON_TYPES = builder
                 .comment(
-                        "武器类型列表 (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "武器类型列表 (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Weapon type list (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "Weapon type list (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("weaponTypeList", List.of(
@@ -3824,11 +3824,11 @@ public class TBZServerConfig {
                 .define("weaponWhitelistMode", false);
         REPULSOR_BRACE_APPLICABLE_GUNS = builder
                 .comment(
-                        "武器ID列表 (如: tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "武器ID列表 (如: tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("gunList", List.of(
@@ -3840,11 +3840,11 @@ public class TBZServerConfig {
                 .define("weaponTypeWhitelistMode", false);
         REPULSOR_BRACE_APPLICABLE_WEAPON_TYPES = builder
                 .comment(
-                        "武器类型列表 (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "武器类型列表 (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Weapon type list (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "Weapon type list (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("weaponTypeList", List.of(
@@ -3905,11 +3905,11 @@ public class TBZServerConfig {
                 .define("weaponWhitelistMode", false);
         BUTTERFLY_APPLICABLE_GUNS = builder
                 .comment(
-                        "武器ID列表 (如: tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "武器ID列表 (如: tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("gunList", List.of(), obj -> obj instanceof String);
@@ -3919,11 +3919,11 @@ public class TBZServerConfig {
                 .define("weaponTypeWhitelistMode", false);
         BUTTERFLY_APPLICABLE_WEAPON_TYPES = builder
                 .comment(
-                        "武器类型列表 (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "武器类型列表 (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Weapon type list (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "Weapon type list (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("weaponTypeList", List.of(
@@ -3976,11 +3976,11 @@ public class TBZServerConfig {
                 .define("weaponWhitelistMode", false);
         EXPLOSIVE_PAYLOAD_APPLICABLE_GUNS = builder
                 .comment(
-                        "武器ID列表 (如: tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "武器ID列表 (如: tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("gunList", List.of(), obj -> obj instanceof String);
@@ -3990,11 +3990,11 @@ public class TBZServerConfig {
                 .define("weaponTypeWhitelistMode", false);
         EXPLOSIVE_PAYLOAD_APPLICABLE_WEAPON_TYPES = builder
                 .comment(
-                        "武器类型列表 (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "武器类型列表 (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Weapon type list (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "Weapon type list (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("weaponTypeList", List.of(
@@ -4059,11 +4059,11 @@ public class TBZServerConfig {
                 .define("weaponWhitelistMode", false);
         FIREFLY_APPLICABLE_GUNS = builder
                 .comment(
-                        "武器ID列表 (如: tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "武器ID列表 (如: tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("gunList", List.of(),
@@ -4074,11 +4074,11 @@ public class TBZServerConfig {
                 .define("weaponTypeWhitelistMode", false);
         FIREFLY_APPLICABLE_WEAPON_TYPES = builder
                 .comment(
-                        "武器类型列表 (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "武器类型列表 (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Weapon type list (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "Weapon type list (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("weaponTypeList", List.of(
@@ -4135,11 +4135,11 @@ public class TBZServerConfig {
                 .define("weaponWhitelistMode", false);
         DRAGONFLY_APPLICABLE_GUNS = builder
                 .comment(
-                        "武器ID列表 (如: tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "武器ID列表 (如: tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("gunList", List.of(), obj -> obj instanceof String);
@@ -4149,11 +4149,11 @@ public class TBZServerConfig {
                 .define("weaponTypeWhitelistMode", false);
         DRAGONFLY_APPLICABLE_WEAPON_TYPES = builder
                 .comment(
-                        "武器类型列表 (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "武器类型列表 (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Weapon type list (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "Weapon type list (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("weaponTypeList", List.of(
@@ -4222,11 +4222,11 @@ public class TBZServerConfig {
                 .define("weaponWhitelistMode", false);
         MEGANEURA_APPLICABLE_GUNS = builder
                 .comment(
-                        "武器ID列表 (如: tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "武器ID列表 (如: tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("gunList", List.of(), obj -> obj instanceof String);
@@ -4236,11 +4236,11 @@ public class TBZServerConfig {
                 .define("weaponTypeWhitelistMode", false);
         MEGANEURA_APPLICABLE_WEAPON_TYPES = builder
                 .comment(
-                        "武器类型列表 (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "武器类型列表 (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Weapon type list (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "Weapon type list (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("weaponTypeList", List.of(
@@ -4281,11 +4281,11 @@ public class TBZServerConfig {
                 .define("weaponWhitelistMode", false);
         OUTLAW_APPLICABLE_GUNS = builder
                 .comment(
-                        "武器ID列表 (如: tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "武器ID列表 (如: tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("gunList", List.of(
@@ -4297,11 +4297,11 @@ public class TBZServerConfig {
                 .define("weaponTypeWhitelistMode", false);
         OUTLAW_APPLICABLE_WEAPON_TYPES = builder
                 .comment(
-                        "武器类型列表 (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "武器类型列表 (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Weapon type list (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "Weapon type list (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("weaponTypeList", List.of(
@@ -4338,11 +4338,11 @@ public class TBZServerConfig {
                 .define("weaponWhitelistMode", false);
         SNAPSHOT_SIGHTS_APPLICABLE_GUNS = builder
                 .comment(
-                        "武器ID列表 (如: tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "武器ID列表 (如: tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("gunList", List.of(), obj -> obj instanceof String);
@@ -4352,11 +4352,11 @@ public class TBZServerConfig {
                 .define("weaponTypeWhitelistMode", false);
         SNAPSHOT_SIGHTS_APPLICABLE_WEAPON_TYPES = builder
                 .comment(
-                        "武器类型列表 (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "武器类型列表 (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Weapon type list (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "Weapon type list (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("weaponTypeList", List.of(
@@ -4403,11 +4403,11 @@ public class TBZServerConfig {
                 .define("weaponWhitelistMode", false);
         FIRMLY_PLANTED_APPLICABLE_GUNS = builder
                 .comment(
-                        "武器ID列表 (如: tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "武器ID列表 (如: tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("gunList", List.of(), obj -> obj instanceof String);
@@ -4417,11 +4417,11 @@ public class TBZServerConfig {
                 .define("weaponTypeWhitelistMode", false);
         FIRMLY_PLANTED_APPLICABLE_WEAPON_TYPES = builder
                 .comment(
-                        "武器类型列表 (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "武器类型列表 (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Weapon type list (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "Weapon type list (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("weaponTypeList", List.of(), obj -> obj instanceof String);
@@ -4464,11 +4464,11 @@ public class TBZServerConfig {
                 .define("weaponWhitelistMode", false);
         ADAGIO_APPLICABLE_GUNS = builder
                 .comment(
-                        "武器ID列表 (如: tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "武器ID列表 (如: tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("gunList", List.of(), obj -> obj instanceof String);
@@ -4478,11 +4478,11 @@ public class TBZServerConfig {
                 .define("weaponTypeWhitelistMode", false);
         ADAGIO_APPLICABLE_WEAPON_TYPES = builder
                 .comment(
-                        "武器类型列表 (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "武器类型列表 (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Weapon type list (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "Weapon type list (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("weaponTypeList", List.of(
@@ -4523,11 +4523,11 @@ public class TBZServerConfig {
                 .define("weaponWhitelistMode", false);
         ONSLAUGHT_APPLICABLE_GUNS = builder
                 .comment(
-                        "武器ID列表 (如: tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "武器ID列表 (如: tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("gunList", List.of(), obj -> obj instanceof String);
@@ -4537,11 +4537,11 @@ public class TBZServerConfig {
                 .define("weaponTypeWhitelistMode", false);
         ONSLAUGHT_APPLICABLE_WEAPON_TYPES = builder
                 .comment(
-                        "武器类型列表 (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "武器类型列表 (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Weapon type list (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "Weapon type list (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("weaponTypeList", List.of(
@@ -4582,11 +4582,11 @@ public class TBZServerConfig {
                 .define("weaponWhitelistMode", false);
         EYE_OF_STORM_EYE_APPLICABLE_GUNS = builder
                 .comment(
-                        "武器ID列表 (如: tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "武器ID列表 (如: tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("gunList", List.of(
@@ -4598,11 +4598,11 @@ public class TBZServerConfig {
                 .define("weaponTypeWhitelistMode", false);
         EYE_OF_STORM_EYE_APPLICABLE_WEAPON_TYPES = builder
                 .comment(
-                        "武器类型列表 (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "武器类型列表 (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Weapon type list (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "Weapon type list (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("weaponTypeList", List.of(
@@ -4647,11 +4647,11 @@ public class TBZServerConfig {
                 .define("weaponWhitelistMode", false);
         RANGEFINDER_APPLICABLE_GUNS = builder
                 .comment(
-                        "武器ID列表 (如: tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "武器ID列表 (如: tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("gunList", List.of(), obj -> obj instanceof String);
@@ -4661,11 +4661,11 @@ public class TBZServerConfig {
                 .define("weaponTypeWhitelistMode", false);
         RANGEFINDER_APPLICABLE_WEAPON_TYPES = builder
                 .comment(
-                        "武器类型列表 (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "武器类型列表 (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Weapon type list (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "Weapon type list (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("weaponTypeList", List.of(
@@ -4722,11 +4722,11 @@ public class TBZServerConfig {
                 .define("weaponWhitelistMode", false);
         KEEP_AWAY_APPLICABLE_GUNS = builder
                 .comment(
-                        "武器ID列表 (如: tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "武器ID列表 (如: tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("gunList", List.of(), obj -> obj instanceof String);
@@ -4736,11 +4736,11 @@ public class TBZServerConfig {
                 .define("weaponTypeWhitelistMode", false);
         KEEP_AWAY_APPLICABLE_WEAPON_TYPES = builder
                 .comment(
-                        "武器类型列表 (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "武器类型列表 (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Weapon type list (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "Weapon type list (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("weaponTypeList", List.of(
@@ -4793,11 +4793,11 @@ public class TBZServerConfig {
                 .define("weaponWhitelistMode", false);
         ATTRITION_ORBS_APPLICABLE_GUNS = builder
                 .comment(
-                        "武器ID列表 (如: tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "武器ID列表 (如: tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("gunList", List.of(), obj -> obj instanceof String);
@@ -4807,11 +4807,11 @@ public class TBZServerConfig {
                 .define("weaponTypeWhitelistMode", false);
         ATTRITION_ORBS_APPLICABLE_WEAPON_TYPES = builder
                 .comment(
-                        "武器类型列表 (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "武器类型列表 (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Weapon type list (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "Weapon type list (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("weaponTypeList", List.of(
@@ -4852,11 +4852,11 @@ public class TBZServerConfig {
                 .define("weaponWhitelistMode", false);
         WELLSPRING_APPLICABLE_GUNS = builder
                 .comment(
-                        "武器ID列表 (如: tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "武器ID列表 (如: tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("gunList", List.of(
@@ -4868,11 +4868,11 @@ public class TBZServerConfig {
                 .define("weaponTypeWhitelistMode", false);
         WELLSPRING_APPLICABLE_WEAPON_TYPES = builder
                 .comment(
-                        "武器类型列表 (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "武器类型列表 (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Weapon type list (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "Weapon type list (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("weaponTypeList", List.of(
@@ -4917,11 +4917,11 @@ public class TBZServerConfig {
                 .define("weaponWhitelistMode", false);
         COOLING_BAUBLES_APPLICABLE_GUNS = builder
                 .comment(
-                        "武器ID列表 (如: tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "武器ID列表 (如: tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("gunList", List.of(
@@ -4933,15 +4933,15 @@ public class TBZServerConfig {
                 .define("weaponTypeWhitelistMode", false);
         COOLING_BAUBLES_APPLICABLE_WEAPON_TYPES = builder
                 .comment(
-                        "武器类型列表 (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "武器类型列表 (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Weapon type list (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "Weapon type list (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("weaponTypeList", List.of(
-                        "pistol", "smg", "rifle", "sniper", "shotgun", "rpg", "mg"
+                        "pistol", "smg", "rifle", "dmr", "sniper", "shotgun", "rpg", "mg"
                 ), obj -> obj instanceof String);
         builder.pop();
         builder.pop();
@@ -4986,11 +4986,11 @@ public class TBZServerConfig {
                 .define("weaponWhitelistMode", false);
         SHOOT_TP_LOOT_APPLICABLE_GUNS = builder
                 .comment(
-                        "武器ID列表 (如: tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "武器ID列表 (如: tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416, tacz:awp)",
+                        "Firearm ID list (e.g. tacz:scar_l, tacz:hk416d, tacz:ai_awp)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("gunList", List.of(), obj -> obj instanceof String);
@@ -5000,11 +5000,11 @@ public class TBZServerConfig {
                 .define("weaponTypeWhitelistMode", false);
         SHOOT_TP_LOOT_APPLICABLE_WEAPON_TYPES = builder
                 .comment(
-                        "武器类型列表 (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "武器类型列表 (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "空列表时：白名单 = 全部禁用，黑名单 = 全部允许"
                 )
                 .comment(
-                        "Weapon type list (pistol, smg, rifle, sniper, shotgun, rpg, mg)",
+                        "Weapon type list (pistol, smg, rifle, dmr, sniper, shotgun, rpg, mg)",
                         "Empty list: Whitelist = all disabled, Blacklist = all allowed"
                 )
                 .defineList("weaponTypeList", List.of(), obj -> obj instanceof String);

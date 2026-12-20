@@ -4,9 +4,11 @@ import com.chinaex123.tbz.common.config.TBZServerConfig;
 import com.chinaex123.tbz.common.init.TBZEnchantments;
 import com.chinaex123.tbz.common.network.AimingState;
 import com.chinaex123.tbz.common.utils.ExplosionUtils;
+import com.chinaex123.tbz.common.utils.SoundUtils;
 import com.tacz.guns.api.event.common.GunReloadEvent;
 import com.tacz.guns.api.item.IGun;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -36,6 +38,8 @@ public class ButterflyEvent {
     private static final String AIMING_START_TIME_TAG = "ButterflyAimingStartTime";
     /** NBT存储键：附魔是否已激活 */
     private static final String ACTIVE_TAG = "ButterflyActive";
+    /** NBT存储键：是否已播放过就绪音效 */
+    private static final String SOUND_PLAYED_TAG = "ButterflySoundPlayed";
 
     /**
      * 实体死亡事件：蝴蝶
@@ -105,7 +109,14 @@ public class ButterflyEvent {
 
                 // 如果持续瞄准时间 >= 配置的持续瞄准时间，激活附魔状态
                 if (currentTime - startTime >= TBZServerConfig.BUTTERFLY_AIMING_REQUIRED_TICKS.get()) {
-                    tag.putBoolean(ACTIVE_TAG, true);
+                    if (!tag.getBoolean(ACTIVE_TAG)) {
+                        tag.putBoolean(ACTIVE_TAG, true);
+                        // 首次激活时播放就绪音效
+                        if (!tag.getBoolean(SOUND_PLAYED_TAG)) {
+                            tag.putBoolean(SOUND_PLAYED_TAG, true);
+                            SoundUtils.playSoundForPlayer(player, SoundEvents.EXPERIENCE_ORB_PICKUP, 1.0f, 1.5f);
+                        }
+                    }
                 }
             }
         } else {
@@ -134,8 +145,10 @@ public class ButterflyEvent {
         IGun iGun = IGun.getIGunOrNull(gun);
         if (iGun == null) return;
 
-        // 换弹时重置激活状态（需要重新瞄准充能）
+        // 换弹时重置激活状态与音效标记（需要重新瞄准充能）
         CompoundTag tag = gun.getOrCreateTag();
         tag.putBoolean(ACTIVE_TAG, false);
+        tag.putBoolean(SOUND_PLAYED_TAG, false);
+        tag.remove(AIMING_START_TIME_TAG);
     }
 }

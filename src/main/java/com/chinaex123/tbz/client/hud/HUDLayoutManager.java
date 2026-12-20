@@ -97,7 +97,8 @@ public class HUDLayoutManager {
         Minecraft minecraft = Minecraft.getInstance();
         if (minecraft.player == null || !minecraft.player.getUUID().equals(playerUuid)) return;
 
-        HUDElementData data = new HUDElementData(element, id, playerUuid, timestamp);
+        long now = minecraft.player.level().getGameTime();
+        HUDElementData data = new HUDElementData(element, id, playerUuid, now);
 
         // 根据元素的布局侧边选择缓存
         if (element.getLayoutSide() == LayoutSide.RIGHT) {

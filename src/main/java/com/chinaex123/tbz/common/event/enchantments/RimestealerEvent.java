@@ -48,8 +48,8 @@ public class RimestealerEvent {
         int enchantLevel = gun.getEnchantmentLevel(TBZEnchantments.RIMESTEALER.get());
         if (enchantLevel <= 0) return;
 
-        // 目标必须拥有"霜寒"效果
-        if (!target.hasEffect(FELEffects.FROSTBITE.get())) return;
+        // 目标必须拥有"减速"效果
+        if (!target.hasEffect(FELEffects.SLOW.get())) return;
 
         long currentTime = player.level().getGameTime();
         CompoundTag tag = gun.getOrCreateTag();

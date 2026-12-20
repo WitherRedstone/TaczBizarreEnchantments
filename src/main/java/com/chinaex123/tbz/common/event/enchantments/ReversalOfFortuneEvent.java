@@ -13,9 +13,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 
 import java.util.Optional;
-import java.util.UUID;
-import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * 命运的逆转附魔的事件处理类
@@ -45,9 +42,8 @@ public class ReversalOfFortuneEvent {
     private static final String COOLDOWN_UNTIL_TAG = "ReversalOfFortuneCooldownUntil";
     /** NBT存储键：待检测的开火时间戳（毫秒） */
     private static final String PENDING_SHOT_TIME_TAG = "ReversalOfFortunePendingShotTime";
-
-    /** 记录每个玩家最后一次开火时间，用于在命中事件中清除待检测状态 */
-    private static final Map<UUID, Long> lastShotTimeMap = new ConcurrentHashMap<>();
+    /** NBT存储键：待检测的开火次数 */
+    private static final String PENDING_SHOT_COUNT_TAG = "ReversalOfFortunePendingShotCount";
 
     /**
      * 枪械伤害事件：命运的逆转
@@ -69,12 +65,15 @@ public class ReversalOfFortuneEvent {
         int enchantLevel = gun.getEnchantmentLevel(TBZEnchantments.REVERSAL_OF_FORTUNE.get());
         if (enchantLevel <= 0) return;
 
-        // 如果该玩家有待检测的开火记录，说明这发子弹命中了，清除待检测状态
-        UUID playerId = player.getUUID();
-        if (lastShotTimeMap.containsKey(playerId)) {
-            CompoundTag tag = gun.getOrCreateTag();
-            lastShotTimeMap.remove(playerId);
-            tag.remove(PENDING_SHOT_TIME_TAG);
+        // 有命中的子弹，消耗一个待检测的开火计数
+        CompoundTag tag = gun.getOrCreateTag();
+        int pendingCount = tag.getInt(PENDING_SHOT_COUNT_TAG);
+        if (pendingCount > 0) {
+            pendingCount--;
+            tag.putInt(PENDING_SHOT_COUNT_TAG, pendingCount);
+            if (pendingCount <= 0) {
+                tag.remove(PENDING_SHOT_TIME_TAG);
+            }
         }
     }
 
@@ -99,12 +98,11 @@ public class ReversalOfFortuneEvent {
 
         // 数据准备
         CompoundTag tag = gun.getOrCreateTag();
-        UUID playerId = player.getUUID();
         long currentTime = System.currentTimeMillis();
 
-        // 获取配置参数
-        int missTimeout = TBZServerConfig.REVERSAL_OF_FORTUNE_MISS_TIMEOUT.get();
-        int cooldown = TBZServerConfig.REVERSAL_OF_FORTUNE_COOLDOWN.get();
+        // 获取配置参数（配置单位为 tick，1 tick = 50ms）
+        long missTimeout = TBZServerConfig.REVERSAL_OF_FORTUNE_MISS_TIMEOUT.get() * 50L;
+        long cooldown = TBZServerConfig.REVERSAL_OF_FORTUNE_COOLDOWN.get() * 50L;
         int requiredMisses = TBZServerConfig.REVERSAL_OF_FORTUNE_REQUIRED_MISSES.get();
 
         // 获取当前弹匣弹药数，并与上一 tick 对比检测是否开火
@@ -115,15 +113,19 @@ public class ReversalOfFortuneEvent {
         // 冷却期间直接清除所有待检测状态，不进行任何处理
         long cooldownUntil = tag.getLong(COOLDOWN_UNTIL_TAG);
         if (currentTime < cooldownUntil) {
-            lastShotTimeMap.remove(playerId);
+            tag.putInt(PENDING_SHOT_COUNT_TAG, 0);
             tag.remove(PENDING_SHOT_TIME_TAG);
             return;
         }
 
         // 当弹匣弹药减少时，说明玩家开火了，记录待检测状态
         if (prevAmmo > currentAmmo && prevAmmo > 0) {
-            lastShotTimeMap.put(playerId, currentTime);
-            tag.putLong(PENDING_SHOT_TIME_TAG, currentTime);
+            int shotsFired = prevAmmo - currentAmmo;
+            int pendingCount = tag.getInt(PENDING_SHOT_COUNT_TAG);
+            if (pendingCount <= 0) {
+                tag.putLong(PENDING_SHOT_TIME_TAG, currentTime);
+            }
+            tag.putInt(PENDING_SHOT_COUNT_TAG, pendingCount + shotsFired);
         }
 
         // 如果有待检测的开火记录，且超过0.5秒仍未命中，判定为射偏
@@ -132,11 +134,12 @@ public class ReversalOfFortuneEvent {
             long checkTimeout = 500; // 0.5秒判定阈值
 
             if (currentTime - shotTime >= checkTimeout) {
+                int pendingCount = Math.max(1, tag.getInt(PENDING_SHOT_COUNT_TAG));
                 // 清除待检测状态
                 tag.remove(PENDING_SHOT_TIME_TAG);
-                lastShotTimeMap.remove(playerId);
+                tag.putInt(PENDING_SHOT_COUNT_TAG, 0);
 
-                int missCount = tag.getInt(MISS_COUNT_TAG) + 1;
+                int missCount = tag.getInt(MISS_COUNT_TAG) + pendingCount;
                 tag.putInt(MISS_COUNT_TAG, missCount);
 
                 // 如果是第一次射偏，记录时间开始计时窗口

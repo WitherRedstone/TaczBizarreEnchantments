@@ -194,15 +194,14 @@ public class DurationBasedHUD {
      * 计算剩余秒数
      *
      * @param startTime 开始时间（游戏刻）
-     * @param durationSeconds 持续时间（秒）
+     * @param durationTicks 持续时间（游戏刻）
      * @return 剩余秒数
      */
-    private static int calculateRemainingSeconds(long startTime, double durationSeconds) {
+    private static int calculateRemainingSeconds(long startTime, long durationTicks) {
         Minecraft minecraft = Minecraft.getInstance();
         if (minecraft.player == null) return 0;
 
         long currentTime = minecraft.player.level().getGameTime();
-        long durationTicks = (long) (durationSeconds * 20);
         long remainingTicks = durationTicks - (currentTime - startTime);
         return (int) Math.max(0, Math.ceil(remainingTicks / 20.0));
     }
@@ -248,7 +247,7 @@ public class DurationBasedHUD {
                 ItemStack currentGun = minecraft.player.getMainHandItem();
                 if (!ItemStack.isSameItem(currentGun, gunItem)) return true;
                 double duration = value == 2 ? TBZServerConfig.MASTER_OF_ARMS_STACK_2_DURATION_SECONDS.get() : TBZServerConfig.MASTER_OF_ARMS_STACK_1_DURATION_SECONDS.get();
-                long timeoutTicks = (long) (duration * 20);
+                long timeoutTicks = (long) duration;
                 return currentTime - timestamp > timeoutTicks;
             }
             // 爆炸光能：层数为0时清除

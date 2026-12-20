@@ -1,11 +1,16 @@
 package com.chinaex123.tbz.common.event;
 
 import com.chinaex123.tbz.common.event.enchantments.*;
+import com.chinaex123.tbz.common.network.AimingState;
+import com.chinaex123.tbz.common.network.GunAimingPacket;
+import com.tacz.guns.api.entity.IGunOperator;
 import com.tacz.guns.api.event.common.EntityHurtByGunEvent;
 import com.tacz.guns.api.event.common.GunFinishReloadEvent;
 import com.tacz.guns.api.event.common.GunReloadEvent;
+import com.tacz.guns.api.event.common.GunShootEvent;
 import com.tacz.guns.api.event.server.AmmoHitBlockEvent;
 import com.tacz.guns.api.item.IGun;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
@@ -171,6 +176,18 @@ public class TBZGunEventHandler {
     }
 
     /**
+     * 监听射击事件
+     * 服务端每次实际开火时触发，用于盒式呼吸法重新计时
+     *
+     * @param event 枪械射击事件
+     */
+    @SubscribeEvent
+    public static void onGunShoot(GunShootEvent event) {
+        if (event.getLogicalSide() != LogicalSide.SERVER) return;
+        BoxBreathingEvent.onGunShoot(event);
+    }
+
+    /**
      * 监听换弹开始事件
      * 在玩家开始换弹时触发
      *
@@ -244,6 +261,10 @@ public class TBZGunEventHandler {
         if (event.side != LogicalSide.SERVER) return;
 
         Player player = event.player;
+        if (player instanceof ServerPlayer serverPlayer) {
+            syncAimingState(serverPlayer);
+        }
+
         ItemStack mainHand = player.getMainHandItem();
         if (mainHand.isEmpty()) return;
 
@@ -275,6 +296,27 @@ public class TBZGunEventHandler {
             KeepAwayEvent.onPlayerTick(event);
             // ==================== 其他类 ====================
         }
+    }
+
+    /**
+     * 同步玩家实时瞄准状态
+     * 直接从 TaCZ 的同步数据读取，替代 1.2.0 中已失效的 AimKey Mixin
+     * 仅在状态变化时更新能力并通知客户端
+     *
+     * @param player 服务端玩家
+     */
+    private static void syncAimingState(ServerPlayer player) {
+        boolean aiming;
+        try {
+            IGunOperator operator = IGunOperator.fromLivingEntity(player);
+            aiming = operator != null && operator.getSynIsAiming();
+        } catch (Exception e) {
+            aiming = false;
+        }
+        if (aiming == AimingState.isAiming(player)) return;
+
+        AimingState.setAiming(player, aiming);
+        GunAimingPacket.updateRangefinderCache(player);
     }
 
     /**
